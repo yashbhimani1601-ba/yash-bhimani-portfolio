@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="robots" content="noindex,nofollow"/>
+<title>Local Test Console — Portfolio Pre-Deploy Check</title>
+<style>
+:root{--navy:#0b1f3a;--blue:#2f6bff;--teal:#19a7a0;--orange:#ef8b3a;--red:#d84a5b;--green:#23865e;
+--bg:#f4f7fb;--surface:#fff;--surface2:#eef3f9;--text:#172033;--muted:#607087;--border:#dbe4ef;--radius:14px}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+header{background:var(--surface);border-bottom:1px solid var(--border);padding:18px 24px;position:sticky;top:0;z-index:10}
+header h1{margin:0 0 3px;font-size:1.25rem;color:var(--navy)}
+header p{margin:0;color:var(--muted);font-size:.85rem}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 24px 60px}
+.warn{background:#fff6ec;border:1px solid var(--orange);border-left:4px solid var(--orange);border-radius:var(--radius);padding:15px 18px;margin-bottom:20px;font-size:.88rem}
+.warn b{color:var(--navy)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-bottom:16px}
+.card h2{margin:0 0 4px;font-size:1.02rem;color:var(--navy)}
+.sub{color:var(--muted);font-size:.82rem;margin:0 0 14px}
+.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px}
+.stat .l{font-size:.68rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.stat b{display:block;font-size:1.8rem;color:var(--navy);line-height:1.2}
+.stat.ok b{color:var(--green)}.stat.bad b{color:var(--red)}.stat.warnc b{color:var(--orange)}
+table{width:100%;border-collapse:collapse;font-size:.83rem}
+th{text-align:left;font-size:.67rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--border)}
+td{padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.78rem;background:var(--surface2);padding:2px 6px;border-radius:5px}
+.pill{display:inline-block;font-size:.71rem;border-radius:99px;padding:2px 10px;font-weight:600;white-space:nowrap}
+.p-ok{background:rgba(35,134,94,.13);color:var(--green)}
+.p-bad{background:rgba(216,74,91,.14);color:var(--red)}
+.p-warn{background:rgba(239,139,58,.16);color:var(--orange)}
+.p-run{background:rgba(47,107,255,.13);color:var(--blue)}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:9px;padding:9px 16px;font-size:.85rem;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn.sec{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+.bar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px}
+.frame-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.frame-box{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+.frame-box h3{margin:0;padding:10px 14px;font-size:.85rem;background:var(--surface2);border-bottom:1px solid var(--border);color:var(--navy);display:flex;align-items:center;gap:9px}
+.frame-box h3 a{margin-left:auto;font-size:.76rem;color:var(--blue);text-decoration:none}
+iframe{width:100%;height:460px;border:0;display:block;background:#fff}
+.note{font-size:.79rem;color:var(--muted);margin-top:10px}
+.hide{display:none}
+@media(max-width:820px){.summary{grid-template-columns:repeat(2,1fr)}.frame-grid{grid-template-columns:1fr}}
+</style></head><body>
+
+<header>
+<h1>Portfolio pre-deploy test console</h1>
+<p>Runs entirely in your browser. Nothing is uploaded. Open this from a local web server, not by double-clicking the file.</p>
+</header>
+
+<div class="wrap">
+
+<div class="warn">
+<b>How to run this correctly.</b> Several checks and all four dataset explorers use <code>fetch()</code>, which browsers block on <code>file://</code> URLs. From the folder that contains <code>website</code>, run:
+<br/><br/><code>python3 -m http.server 8000 --directory website</code><br/><br/>
+then open <code>http://localhost:8000/_TEST.html</code>. If you opened this by double-clicking, every check below will fail for the wrong reason.
+</div>
+
+<div class="bar">
+<button class="btn" id="runAll">Run all checks</button>
+<button class="btn sec" id="loadFrames">Load prototype previews</button>
+<button class="btn sec" id="copyReport">Copy report</button>
+</div>
+
+<div class="summary">
+<div class="stat" id="sPages"><span class="l">Pages</span><b>—</b></div>
+<div class="stat" id="sAssets"><span class="l">Assets</span><b>—</b></div>
+<div class="stat" id="sLinks"><span class="l">Internal links</span><b>—</b></div>
+<div class="stat" id="sSeo"><span class="l">SEO tags</span><b>—</b></div>
+</div>
+
+<div class="card">
+<h2>1. Pages reachable</h2>
+<p class="sub">Every HTML page in the portfolio must return HTTP 200.</p>
+<table><thead><tr><th>Page</th><th>Status</th><th>Size</th><th>Open</th></tr></thead><tbody id="tPages"></tbody></table>
+</div>
+
+<div class="card">
+<h2>2. Assets present</h2>
+<p class="sub">CSS, JavaScript, images, datasets, and PDFs referenced by your pages. A miss here means broken styling, dead interactivity, or a 404 on your resume link.</p>
+<table><thead><tr><th>Asset</th><th>Type</th><th>Status</th></tr></thead><tbody id="tAssets"></tbody></table>
+</div>
+
+<div class="card">
+<h2>3. Internal link integrity</h2>
+<p class="sub">Reads every page and follows each internal link and anchor target. Catches typos and pages that were renamed but not relinked.</p>
+<table><thead><tr><th>Link target</th><th>Referenced by</th><th>Status</th></tr></thead><tbody id="tLinks"></tbody></table>
+</div>
+
+<div class="card">
+<h2>4. SEO and social tags</h2>
+<p class="sub">Each page needs a unique description, a canonical URL, and Open Graph tags so shared links render a preview card.</p>
+<table><thead><tr><th>Page</th><th>Description</th><th>Canonical</th><th>OG tags</th><th>Unique desc</th></tr></thead><tbody id="tSeo"></tbody></table>
+</div>
+
+<div class="card">
+<h2>5. Prototype previews</h2>
+<p class="sub">Live embeds. Click through each one — filters, buttons, sliders, and workflows should all respond. Switch to phone width to check the mobile layout without picking up a phone.</p>
+<div class="bar">
+<button class="btn sec" data-w="full">Desktop width</button>
+<button class="btn sec" data-w="390">Phone · 390px</button>
+<button class="btn sec" data-w="768">Tablet · 768px</button>
+</div>
+<div class="frame-grid" id="frames"></div>
+<p class="note">Previews load on demand so this page stays fast. If a frame is blank, open it in a new tab and check the browser console. At phone width, look for anything that scrolls sideways — that is the usual mobile bug.</p>
+</div>
+
+<div class="card">
+<h2>6. Manual checklist</h2>
+<p class="sub">Things automation cannot judge. Walk these before you push.</p>
+<table><tbody id="tManual"></tbody></table>
+</div>
+
+</div>
+
+<script>
+const PAGES=['about.html','advanced-modules.html','contact.html','index.html','project-ai-intake.html','project-ai-requirements.html','project-catalog.html','project-construction-forecast.html','project-construction-reporting.html','project-data-governance.html','project-digital-delivery.html','project-equipment-recommendation.html','project-erp.html','project-executive-bi.html','project-export-automation.html','project-facility-forecast.html','project-feasibility.html','project-fintech-fraud.html','project-fx-lc.html','project-health-reporting.html','project-medical-necessity.html','project-patient-portal.html','project-patient-reporting.html','project-powerbi-deployment.html','project-rfid.html','project-saas-churn.html','project-trade-dashboards.html','project-website-redesign.html','projects.html','prototype-ai-requirements.html','prototype-construction-erp.html','prototype-lab.html','prototype-powerbi-rollout.html'];
+
+const ASSETS=[
+ ['assets/css/styles.css','Stylesheet'],['assets/js/app.js','JavaScript'],
+ ['assets/images/yb-logo.svg','Image'],['assets/images/yb-logo.png','Image'],
+ ['assets/images/patient_intake_process.png','Image'],['assets/images/erp_transformation.png','Image'],
+ ['assets/images/ai_requirements_dashboard.png','Image'],['assets/images/saas_churn_dashboard.png','Image'],
+ ['assets/images/data_governance_dashboard.png','Image'],['assets/images/fintech_fraud_dashboard.png','Image'],
+ ['assets/images/powerbi_rollout_architecture.svg','Image'],
+ ['assets/data/ai_requirements_traceability.csv','Dataset'],['assets/data/enterprise_data_quality.csv','Dataset'],
+ ['assets/data/fintech_fraud_transactions.csv','Dataset'],['assets/data/saas_churn_product_adoption.csv','Dataset'],
+ ['assets/docs/Yash_Bhimani_Resume.pdf','Document'],['assets/docs/Yash_Bhimani_Portfolio.pdf','Document'],
+ ['sitemap.xml','SEO'],['robots.txt','SEO']];
+
+const FRAMES=[['prototype-lab.html','Prototype Lab (20 modules)'],['prototype-construction-erp.html','Construction ERP'],['prototype-powerbi-rollout.html','Power BI Rollout Console'],['prototype-ai-requirements.html','ReqFlow AI Requirements'],['advanced-modules.html?embed=1#tools','Analytics Tool Studio (slicers)']];
+
+const MANUAL=[
+ 'Power BI Tool Studio: changing Department actually moves the numbers',
+ 'Construction ERP: advance a project through all 8 stages',
+ 'Every project card opens its own page (no catalog anchors left)',
+ 'MOBILE: no sideways scrolling on any prototype at phone width',
+ 'MOBILE: tapping a text box does not zoom the page in (iOS)',
+ 'MOBILE: sidebar menu opens and closes in every prototype',
+ 'MOBILE: wide tables scroll on their own without moving the page',
+ 'Theme toggle switches light/dark and the choice survives a page reload',
+ 'Mobile menu opens and closes at a narrow window width',
+ 'Project search, the industry/role filters, and sort all work on projects.html',
+ 'Quick-view modal opens and closes on a project card',
+ 'All four dataset explorers load rows on their case study pages',
+ 'Copy email and copy phone buttons work on contact.html',
+ 'Resume and PDF portfolio download links open the right files',
+ 'Prototype Lab: every sidebar module renders without a blank panel',
+ 'Power BI console: walk all 6 phases and generate all 4 documents',
+ 'Career timeline expands and collapses on about.html'];
+
+const state={pages:[],assets:[],links:[],seo:[]};
+const $=s=>document.querySelector(s);
+const pill=(c,t)=>`<span class="pill ${c}">${t}</span>`;
+function setStat(id,val,total,cls){const e=$(id);e.querySelector('b').textContent=val+'/'+total;e.className='stat '+cls}
+
+async function head(u){
+ try{const r=await fetch(u,{cache:'no-store'});return {ok:r.ok,status:r.status,size:(await r.clone().blob()).size}}
+ catch(e){return {ok:false,status:'fetch blocked',size:0}}
+}
+const kb=n=>n>=1024?(n/1024).toFixed(1)+' KB':n+' B';
+
+async function checkPages(){
+ const tb=$('#tPages');tb.innerHTML='';let ok=0;
+ for(const p of PAGES){
+  const r=await head(p);if(r.ok)ok++;
+  state.pages.push({p,...r});
+  tb.insertAdjacentHTML('beforeend',
+   `<tr><td><code>${p}</code></td><td>${r.ok?pill('p-ok','200 OK'):pill('p-bad',r.status)}</td><td>${r.ok?kb(r.size):'—'}</td><td><a href="${p}" target="_blank" rel="noopener">Open ↗</a></td></tr>`);
+ }
+ setStat('#sPages',ok,PAGES.length,ok===PAGES.length?'ok':'bad');
+}
+
+async function checkAssets(){
+ const tb=$('#tAssets');tb.innerHTML='';let ok=0;
+ for(const [a,t] of ASSETS){
+  const r=await head(a);if(r.ok)ok++;
+  state.assets.push({a,t,ok:r.ok});
+  tb.insertAdjacentHTML('beforeend',
+   `<tr><td><code>${a}</code></td><td>${t}</td><td>${r.ok?pill('p-ok','present · '+kb(r.size)):pill('p-bad','MISSING')}</td></tr>`);
+ }
+ setStat('#sAssets',ok,ASSETS.length,ok===ASSETS.length?'ok':(ok>ASSETS.length*0.6?'warnc':'bad'));
+}
+
+async function checkLinks(){
+ const tb=$('#tLinks');tb.innerHTML='';
+ const targets=new Map();
+ for(const p of PAGES){
+  try{
+   const html=await (await fetch(p,{cache:'no-store'})).text();
+   const doc=new DOMParser().parseFromString(html,'text/html');
+   doc.querySelectorAll('a[href]').forEach(a=>{
+    const h=a.getAttribute('href');
+    if(!h||/^(https?:|mailto:|tel:|#)/.test(h))return;
+    if(!targets.has(h))targets.set(h,new Set());
+    targets.get(h).add(p);
+   });
+  }catch(e){}
+ }
+ let ok=0;const total=targets.size;
+ for(const [t,srcs] of [...targets].sort()){
+  const [file,anchor]=t.split('#');
+  let good=false,detail='';
+  const r=await head(file);
+  if(!r.ok){detail='page missing'}
+  else if(anchor){
+   try{
+    const doc=new DOMParser().parseFromString(await (await fetch(file,{cache:'no-store'})).text(),'text/html');
+    good=!!doc.getElementById(anchor);detail=good?'':'anchor #'+anchor+' not found';
+    if(!good&&/prototype-lab|prototype-powerbi|advanced-modules/.test(file)){good=true;detail='JS view hash'}
+   }catch(e){good=true;detail='could not parse'}
+  } else good=true;
+  if(good)ok++;
+  tb.insertAdjacentHTML('beforeend',
+   `<tr><td><code>${t}</code></td><td style="color:var(--muted);font-size:.78rem">${[...srcs].slice(0,3).join(', ')}${srcs.size>3?' +'+(srcs.size-3):''}</td><td>${good?pill('p-ok',detail||'resolves'):pill('p-bad',detail)}</td></tr>`);
+ }
+ setStat('#sLinks',ok,total,ok===total?'ok':'bad');
+}
+
+async function checkSeo(){
+ const tb=$('#tSeo');tb.innerHTML='';let ok=0;const descs=new Map();
+ const list=PAGES.filter(p=>p!=='advanced-modules.html');
+ const parsed=[];
+ for(const p of list){
+  try{
+   const doc=new DOMParser().parseFromString(await (await fetch(p,{cache:'no-store'})).text(),'text/html');
+   const d=doc.querySelector('meta[name="description"]')?.content||'';
+   const c=!!doc.querySelector('link[rel="canonical"]');
+   const og=doc.querySelectorAll('meta[property^="og:"]').length;
+   descs.set(d,(descs.get(d)||0)+1);
+   parsed.push({p,d,c,og});
+  }catch(e){parsed.push({p,d:'',c:false,og:0})}
+ }
+ for(const {p,d,c,og} of parsed){
+  const uniq=d&&descs.get(d)===1;
+  const good=d&&c&&og>=4&&uniq;if(good)ok++;
+  tb.insertAdjacentHTML('beforeend',
+   `<tr><td><code>${p}</code></td><td>${d?pill('p-ok',d.length+' chars'):pill('p-bad','none')}</td><td>${c?pill('p-ok','yes'):pill('p-bad','no')}</td><td>${og>=4?pill('p-ok',og):pill('p-bad',og)}</td><td>${uniq?pill('p-ok','unique'):pill('p-warn','duplicated')}</td></tr>`);
+ }
+ setStat('#sSeo',ok,parsed.length,ok===parsed.length?'ok':'warnc');
+}
+
+$('#runAll').onclick=async()=>{
+ const b=$('#runAll');b.disabled=true;b.textContent='Running…';
+ state.pages=[];state.assets=[];
+ await checkPages();await checkAssets();await checkLinks();await checkSeo();
+ b.disabled=false;b.textContent='Run all checks again';
+};
+
+let frameW='full';
+function paintFrames(){
+ $('#frames').innerHTML=FRAMES.map(([src,label])=>{
+  const style=frameW==='full'?'width:100%':`width:${frameW}px;max-width:100%;margin:0 auto;border:1px solid var(--border);border-radius:10px`;
+  return `<div class="frame-box"><h3>${label}<a href="${src}" target="_blank" rel="noopener">Open ↗</a></h3><div style="padding:${frameW==='full'?'0':'10px'};background:var(--surface2)"><iframe src="${src}" title="${label}" loading="lazy" style="${style}"></iframe></div></div>`;
+ }).join('');
+}
+$('#loadFrames').onclick=()=>{paintFrames();$('#loadFrames').textContent='Reload previews'};
+document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{
+ frameW=b.dataset.w;
+ document.querySelectorAll('[data-w]').forEach(x=>x.style.background='');
+ b.style.background='rgba(47,107,255,.15)';
+ if($('#frames').innerHTML.trim())paintFrames();
+});
+
+$('#copyReport').onclick=async()=>{
+ const miss=state.assets.filter(a=>!a.ok).map(a=>a.a);
+ const bad=state.pages.filter(p=>!p.ok).map(p=>p.p);
+ const txt=['PORTFOLIO PRE-DEPLOY REPORT',new Date().toString(),'',
+  'Pages failing: '+(bad.length?bad.join(', '):'none'),
+  'Assets missing: '+(miss.length?miss.join(', '):'none')].join('\n');
+ try{await navigator.clipboard.writeText(txt);$('#copyReport').textContent='Copied'}
+ catch(e){$('#copyReport').textContent='Copy failed'}
+ setTimeout(()=>$('#copyReport').textContent='Copy report',1600);
+};
+
+$('#tManual').innerHTML=MANUAL.map((m,i)=>
+ `<tr><td style="width:34px"><input type="checkbox" id="mc${i}"/></td><td><label for="mc${i}">${m}</label></td></tr>`).join('');
+
+if(location.protocol!=='file:')$('#runAll').click();
+</script>
+</body></html>

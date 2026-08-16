@@ -1,0 +1,241 @@
+requirement_id,requirement_type,status,completeness_score,test_coverage_pct,change_count,quality_issue,business_owner
+REQ-0001,Functional,Implemented,99.0,100.0,2,None,Customer Success
+REQ-0002,Integration,Implemented,94.0,83.0,4,None,Operations
+REQ-0003,Reporting,Implemented,100.0,100.0,3,None,Customer Success
+REQ-0004,Nonfunctional,Approved,76.0,81.0,2,None,Finance
+REQ-0005,Business,Draft,93.0,97.0,3,Missing acceptance criteria,Customer Success
+REQ-0006,Business,Implemented,86.0,98.0,2,None,Operations
+REQ-0007,Business,Approved,100.0,100.0,6,None,Operations
+REQ-0008,Integration,Implemented,76.0,82.0,1,None,Product
+REQ-0009,Nonfunctional,Implemented,76.0,70.0,2,None,Engineering
+REQ-0010,Reporting,Implemented,78.0,87.0,0,Ambiguous,Customer Success
+REQ-0011,Business,In Review,63.0,89.0,1,None,Product
+REQ-0012,Integration,Approved,79.0,98.0,0,None,Engineering
+REQ-0013,Reporting,Implemented,76.0,98.0,3,None,Customer Success
+REQ-0014,Functional,In Review,86.0,83.0,3,None,Finance
+REQ-0015,Functional,In Review,87.0,78.0,3,Missing acceptance criteria,Customer Success
+REQ-0016,Functional,Approved,100.0,100.0,6,Duplicate,Operations
+REQ-0017,Functional,Implemented,94.0,98.0,1,Conflicting rule,Operations
+REQ-0018,Functional,Implemented,78.0,94.0,2,Missing acceptance criteria,Finance
+REQ-0019,Functional,Approved,75.0,58.0,1,None,Product
+REQ-0020,Functional,Draft,89.0,100.0,2,Ambiguous,Engineering
+REQ-0021,Nonfunctional,Approved,71.0,72.0,3,None,Customer Success
+REQ-0022,Business,Implemented,100.0,98.0,1,None,Operations
+REQ-0023,Functional,In Review,96.0,87.0,2,Missing acceptance criteria,Product
+REQ-0024,Functional,Approved,79.0,62.0,3,None,Finance
+REQ-0025,Functional,Implemented,67.0,80.0,3,Duplicate,Operations
+REQ-0026,Reporting,Implemented,98.0,100.0,2,None,Finance
+REQ-0027,Functional,Implemented,83.0,71.0,2,Ambiguous,Customer Success
+REQ-0028,Functional,Implemented,96.0,83.0,2,Ambiguous,Engineering
+REQ-0029,Nonfunctional,Approved,68.0,67.0,2,Duplicate,Operations
+REQ-0030,Business,In Review,78.0,100.0,0,Ambiguous,Operations
+REQ-0031,Nonfunctional,Implemented,84.0,84.0,4,None,Customer Success
+REQ-0032,Business,Implemented,84.0,69.0,1,None,Product
+REQ-0033,Business,Implemented,79.0,79.0,0,None,Engineering
+REQ-0034,Integration,Implemented,90.0,90.0,1,None,Operations
+REQ-0035,Integration,Approved,73.0,44.0,3,Ambiguous,Engineering
+REQ-0036,Reporting,Approved,83.0,85.0,3,None,Operations
+REQ-0037,Functional,Implemented,85.0,85.0,2,Ambiguous,Engineering
+REQ-0038,Business,Approved,89.0,100.0,0,None,Finance
+REQ-0039,Nonfunctional,Implemented,91.0,100.0,2,None,Operations
+REQ-0040,Functional,Implemented,73.0,90.0,1,Ambiguous,Engineering
+REQ-0041,Business,Implemented,69.0,69.0,2,None,Product
+REQ-0042,Functional,In Review,97.0,87.0,2,None,Finance
+REQ-0043,Business,Approved,87.0,100.0,3,None,Finance
+REQ-0044,Integration,Draft,77.0,81.0,1,Conflicting rule,Product
+REQ-0045,Functional,Approved,100.0,100.0,3,Ambiguous,Engineering
+REQ-0046,Nonfunctional,Draft,85.0,88.0,1,None,Customer Success
+REQ-0047,Functional,Approved,96.0,100.0,6,None,Product
+REQ-0048,Functional,Approved,85.0,86.0,0,None,Engineering
+REQ-0049,Functional,In Review,100.0,96.0,4,Missing acceptance criteria,Product
+REQ-0050,Functional,Approved,100.0,96.0,0,Ambiguous,Product
+REQ-0051,Integration,Draft,82.0,85.0,2,None,Operations
+REQ-0052,Reporting,Draft,94.0,90.0,1,None,Engineering
+REQ-0053,Integration,Implemented,90.0,84.0,1,None,Customer Success
+REQ-0054,Integration,Approved,98.0,100.0,2,Ambiguous,Operations
+REQ-0055,Nonfunctional,In Review,74.0,74.0,0,Missing acceptance criteria,Product
+REQ-0056,Integration,Approved,91.0,100.0,0,None,Product
+REQ-0057,Business,Implemented,95.0,66.0,2,None,Product
+REQ-0058,Functional,In Review,66.0,82.0,2,None,Engineering
+REQ-0059,Business,Approved,72.0,90.0,1,Conflicting rule,Engineering
+REQ-0060,Functional,Draft,64.0,42.0,1,None,Operations
+REQ-0061,Functional,Draft,81.0,80.0,2,Missing acceptance criteria,Customer Success
+REQ-0062,Functional,Approved,91.0,90.0,3,Ambiguous,Operations
+REQ-0063,Reporting,Approved,99.0,85.0,0,None,Finance
+REQ-0064,Functional,Approved,85.0,79.0,1,None,Product
+REQ-0065,Functional,Implemented,100.0,90.0,0,None,Product
+REQ-0066,Functional,Implemented,70.0,94.0,1,None,Product
+REQ-0067,Business,Approved,67.0,81.0,0,Missing acceptance criteria,Operations
+REQ-0068,Reporting,In Review,83.0,100.0,1,Ambiguous,Operations
+REQ-0069,Business,Implemented,88.0,100.0,3,None,Product
+REQ-0070,Integration,In Review,84.0,73.0,0,None,Operations
+REQ-0071,Reporting,Approved,63.0,60.0,0,Conflicting rule,Engineering
+REQ-0072,Functional,Draft,83.0,92.0,2,Missing acceptance criteria,Engineering
+REQ-0073,Business,Draft,71.0,59.0,1,None,Operations
+REQ-0074,Reporting,Implemented,91.0,100.0,5,Conflicting rule,Product
+REQ-0075,Reporting,Implemented,88.0,88.0,1,None,Operations
+REQ-0076,Reporting,Implemented,75.0,74.0,3,None,Operations
+REQ-0077,Reporting,Approved,79.0,91.0,3,Missing acceptance criteria,Operations
+REQ-0078,Business,In Review,73.0,81.0,0,Missing acceptance criteria,Finance
+REQ-0079,Functional,In Review,83.0,82.0,1,Ambiguous,Engineering
+REQ-0080,Business,In Review,94.0,100.0,3,None,Customer Success
+REQ-0081,Integration,Approved,74.0,64.0,0,None,Customer Success
+REQ-0082,Nonfunctional,Implemented,89.0,99.0,3,Duplicate,Finance
+REQ-0083,Functional,Approved,79.0,89.0,1,None,Operations
+REQ-0084,Business,In Review,76.0,75.0,3,None,Finance
+REQ-0085,Functional,Implemented,83.0,90.0,1,None,Finance
+REQ-0086,Functional,Implemented,74.0,62.0,0,None,Product
+REQ-0087,Reporting,Approved,78.0,92.0,1,None,Engineering
+REQ-0088,Nonfunctional,Approved,72.0,73.0,4,Conflicting rule,Customer Success
+REQ-0089,Integration,Approved,100.0,97.0,2,None,Operations
+REQ-0090,Functional,In Review,84.0,100.0,3,None,Customer Success
+REQ-0091,Business,Approved,77.0,72.0,3,None,Customer Success
+REQ-0092,Reporting,Implemented,86.0,72.0,1,Duplicate,Engineering
+REQ-0093,Reporting,Draft,83.0,67.0,2,Ambiguous,Customer Success
+REQ-0094,Nonfunctional,Draft,82.0,92.0,2,None,Customer Success
+REQ-0095,Reporting,Draft,90.0,78.0,2,Missing acceptance criteria,Finance
+REQ-0096,Functional,Draft,92.0,100.0,2,Duplicate,Engineering
+REQ-0097,Functional,Implemented,79.0,57.0,2,Missing acceptance criteria,Product
+REQ-0098,Functional,Implemented,78.0,100.0,3,Duplicate,Operations
+REQ-0099,Business,Approved,81.0,87.0,1,None,Customer Success
+REQ-0100,Business,Draft,61.0,63.0,2,Missing acceptance criteria,Operations
+REQ-0101,Business,Approved,69.0,65.0,2,None,Product
+REQ-0102,Nonfunctional,Approved,98.0,100.0,0,Missing acceptance criteria,Operations
+REQ-0103,Functional,In Review,100.0,100.0,2,Ambiguous,Product
+REQ-0104,Functional,Approved,82.0,98.0,0,Missing acceptance criteria,Finance
+REQ-0105,Integration,Approved,90.0,94.0,0,Ambiguous,Customer Success
+REQ-0106,Functional,Approved,87.0,92.0,1,None,Product
+REQ-0107,Functional,Approved,100.0,99.0,2,None,Operations
+REQ-0108,Reporting,Draft,95.0,97.0,2,Conflicting rule,Customer Success
+REQ-0109,Functional,Approved,83.0,90.0,0,Conflicting rule,Finance
+REQ-0110,Business,Approved,74.0,56.0,0,None,Customer Success
+REQ-0111,Functional,Approved,68.0,55.0,4,None,Product
+REQ-0112,Business,Implemented,86.0,98.0,2,None,Finance
+REQ-0113,Integration,Approved,76.0,81.0,0,Ambiguous,Operations
+REQ-0114,Reporting,In Review,70.0,71.0,1,Missing acceptance criteria,Finance
+REQ-0115,Nonfunctional,Draft,78.0,81.0,2,None,Finance
+REQ-0116,Integration,Approved,73.0,80.0,0,None,Engineering
+REQ-0117,Reporting,Draft,100.0,97.0,2,Missing acceptance criteria,Finance
+REQ-0118,Functional,Approved,93.0,87.0,1,Ambiguous,Finance
+REQ-0119,Integration,Implemented,84.0,89.0,0,None,Customer Success
+REQ-0120,Functional,Approved,99.0,90.0,2,None,Operations
+REQ-0121,Reporting,Approved,85.0,93.0,4,None,Customer Success
+REQ-0122,Integration,Approved,75.0,58.0,2,None,Customer Success
+REQ-0123,Functional,Approved,99.0,100.0,0,None,Product
+REQ-0124,Business,Approved,89.0,98.0,2,Ambiguous,Customer Success
+REQ-0125,Functional,Implemented,74.0,80.0,2,Duplicate,Engineering
+REQ-0126,Functional,Approved,82.0,97.0,3,Ambiguous,Engineering
+REQ-0127,Reporting,Implemented,75.0,98.0,5,Missing acceptance criteria,Product
+REQ-0128,Integration,Implemented,70.0,85.0,2,None,Operations
+REQ-0129,Business,In Review,93.0,74.0,3,None,Operations
+REQ-0130,Functional,Draft,100.0,88.0,2,None,Customer Success
+REQ-0131,Functional,Draft,70.0,66.0,0,None,Customer Success
+REQ-0132,Functional,Draft,90.0,93.0,2,Ambiguous,Customer Success
+REQ-0133,Business,Draft,77.0,86.0,4,Conflicting rule,Operations
+REQ-0134,Functional,Implemented,79.0,73.0,3,None,Finance
+REQ-0135,Integration,Draft,78.0,83.0,4,None,Engineering
+REQ-0136,Functional,In Review,75.0,69.0,1,Missing acceptance criteria,Finance
+REQ-0137,Functional,Implemented,84.0,80.0,1,None,Finance
+REQ-0138,Reporting,Draft,76.0,62.0,1,None,Operations
+REQ-0139,Functional,Implemented,87.0,79.0,2,Ambiguous,Finance
+REQ-0140,Integration,In Review,83.0,70.0,1,None,Product
+REQ-0141,Integration,Draft,82.0,73.0,1,None,Customer Success
+REQ-0142,Functional,Implemented,75.0,91.0,0,None,Product
+REQ-0143,Functional,Approved,78.0,70.0,3,Missing acceptance criteria,Engineering
+REQ-0144,Functional,Implemented,92.0,100.0,2,None,Customer Success
+REQ-0145,Functional,Implemented,89.0,98.0,1,None,Finance
+REQ-0146,Business,Implemented,74.0,79.0,1,Missing acceptance criteria,Engineering
+REQ-0147,Nonfunctional,In Review,85.0,78.0,2,None,Customer Success
+REQ-0148,Functional,In Review,92.0,100.0,5,Missing acceptance criteria,Finance
+REQ-0149,Business,Implemented,67.0,63.0,1,None,Product
+REQ-0150,Functional,Implemented,89.0,93.0,2,Conflicting rule,Customer Success
+REQ-0151,Integration,Implemented,77.0,100.0,1,None,Finance
+REQ-0152,Functional,Approved,90.0,92.0,2,None,Product
+REQ-0153,Business,Approved,76.0,93.0,1,None,Engineering
+REQ-0154,Functional,Implemented,66.0,61.0,1,None,Engineering
+REQ-0155,Integration,Approved,68.0,71.0,2,Duplicate,Engineering
+REQ-0156,Functional,Implemented,84.0,100.0,2,Conflicting rule,Engineering
+REQ-0157,Nonfunctional,Implemented,87.0,82.0,1,None,Operations
+REQ-0158,Reporting,Approved,75.0,100.0,0,None,Customer Success
+REQ-0159,Functional,Implemented,90.0,100.0,1,Ambiguous,Customer Success
+REQ-0160,Reporting,Implemented,67.0,63.0,2,Duplicate,Operations
+REQ-0161,Functional,Draft,83.0,94.0,1,None,Finance
+REQ-0162,Nonfunctional,Implemented,72.0,87.0,4,None,Finance
+REQ-0163,Nonfunctional,Approved,77.0,87.0,5,None,Engineering
+REQ-0164,Functional,Implemented,84.0,68.0,1,Ambiguous,Product
+REQ-0165,Business,In Review,75.0,69.0,3,None,Finance
+REQ-0166,Reporting,Implemented,80.0,80.0,2,None,Product
+REQ-0167,Functional,Approved,94.0,96.0,3,None,Customer Success
+REQ-0168,Functional,Draft,78.0,88.0,2,Missing acceptance criteria,Product
+REQ-0169,Business,Implemented,92.0,97.0,0,None,Customer Success
+REQ-0170,Nonfunctional,Draft,73.0,60.0,2,None,Operations
+REQ-0171,Nonfunctional,In Review,89.0,97.0,0,None,Operations
+REQ-0172,Business,Implemented,98.0,100.0,0,Ambiguous,Engineering
+REQ-0173,Functional,Implemented,59.0,69.0,3,None,Finance
+REQ-0174,Functional,Approved,76.0,92.0,2,None,Engineering
+REQ-0175,Nonfunctional,Approved,90.0,100.0,1,None,Customer Success
+REQ-0176,Business,Approved,82.0,91.0,2,None,Engineering
+REQ-0177,Nonfunctional,In Review,88.0,90.0,3,None,Product
+REQ-0178,Functional,In Review,78.0,61.0,0,Ambiguous,Customer Success
+REQ-0179,Integration,Implemented,85.0,93.0,2,Missing acceptance criteria,Operations
+REQ-0180,Business,Implemented,82.0,87.0,0,None,Finance
+REQ-0181,Functional,Implemented,96.0,100.0,0,Missing acceptance criteria,Customer Success
+REQ-0182,Business,Implemented,87.0,75.0,1,None,Customer Success
+REQ-0183,Integration,Draft,87.0,77.0,1,None,Product
+REQ-0184,Integration,Approved,80.0,96.0,1,None,Finance
+REQ-0185,Functional,Draft,79.0,82.0,1,None,Operations
+REQ-0186,Nonfunctional,Approved,80.0,91.0,2,Missing acceptance criteria,Customer Success
+REQ-0187,Reporting,Approved,88.0,91.0,3,Ambiguous,Customer Success
+REQ-0188,Functional,Implemented,80.0,83.0,3,Missing acceptance criteria,Product
+REQ-0189,Functional,Approved,87.0,100.0,3,None,Engineering
+REQ-0190,Functional,Draft,100.0,97.0,2,None,Operations
+REQ-0191,Business,In Review,93.0,97.0,1,None,Finance
+REQ-0192,Integration,Implemented,81.0,78.0,1,None,Customer Success
+REQ-0193,Integration,Approved,96.0,94.0,2,None,Customer Success
+REQ-0194,Nonfunctional,Draft,80.0,79.0,3,None,Operations
+REQ-0195,Functional,Draft,64.0,70.0,1,None,Engineering
+REQ-0196,Functional,Implemented,74.0,71.0,5,None,Customer Success
+REQ-0197,Reporting,Draft,65.0,83.0,0,Ambiguous,Operations
+REQ-0198,Integration,Implemented,80.0,72.0,1,Conflicting rule,Product
+REQ-0199,Integration,Implemented,84.0,85.0,3,Conflicting rule,Engineering
+REQ-0200,Reporting,Draft,100.0,98.0,1,Ambiguous,Finance
+REQ-0201,Nonfunctional,Draft,87.0,100.0,1,None,Customer Success
+REQ-0202,Business,Implemented,82.0,87.0,2,Ambiguous,Operations
+REQ-0203,Business,Approved,92.0,100.0,1,Missing acceptance criteria,Product
+REQ-0204,Integration,Approved,62.0,47.0,3,None,Finance
+REQ-0205,Nonfunctional,Implemented,86.0,92.0,2,None,Operations
+REQ-0206,Business,Implemented,92.0,100.0,1,Missing acceptance criteria,Operations
+REQ-0207,Business,Implemented,69.0,73.0,5,None,Finance
+REQ-0208,Nonfunctional,Implemented,95.0,100.0,1,None,Product
+REQ-0209,Business,Approved,87.0,84.0,1,None,Product
+REQ-0210,Business,Draft,80.0,100.0,3,None,Engineering
+REQ-0211,Functional,Implemented,90.0,100.0,1,None,Customer Success
+REQ-0212,Nonfunctional,Approved,100.0,99.0,4,None,Finance
+REQ-0213,Nonfunctional,Approved,86.0,84.0,0,None,Finance
+REQ-0214,Functional,Implemented,86.0,100.0,2,None,Finance
+REQ-0215,Reporting,Draft,79.0,100.0,1,Missing acceptance criteria,Product
+REQ-0216,Functional,Approved,76.0,73.0,0,None,Customer Success
+REQ-0217,Functional,Draft,92.0,90.0,0,None,Engineering
+REQ-0218,Reporting,Approved,75.0,75.0,4,None,Operations
+REQ-0219,Nonfunctional,Draft,85.0,72.0,2,Conflicting rule,Operations
+REQ-0220,Reporting,Draft,79.0,71.0,1,None,Finance
+REQ-0221,Nonfunctional,Draft,89.0,80.0,2,None,Customer Success
+REQ-0222,Nonfunctional,Approved,87.0,81.0,0,Duplicate,Product
+REQ-0223,Business,Implemented,94.0,97.0,2,Missing acceptance criteria,Customer Success
+REQ-0224,Functional,Approved,79.0,85.0,1,None,Customer Success
+REQ-0225,Functional,Implemented,81.0,100.0,2,Missing acceptance criteria,Product
+REQ-0226,Functional,Approved,74.0,65.0,0,None,Finance
+REQ-0227,Integration,In Review,80.0,95.0,0,None,Customer Success
+REQ-0228,Functional,Implemented,88.0,88.0,1,None,Operations
+REQ-0229,Integration,In Review,92.0,94.0,1,None,Product
+REQ-0230,Nonfunctional,Implemented,75.0,86.0,4,Ambiguous,Engineering
+REQ-0231,Reporting,Draft,93.0,83.0,2,None,Finance
+REQ-0232,Functional,Implemented,98.0,100.0,0,None,Product
+REQ-0233,Nonfunctional,Draft,88.0,93.0,2,Ambiguous,Engineering
+REQ-0234,Functional,Implemented,100.0,100.0,1,Missing acceptance criteria,Engineering
+REQ-0235,Functional,Approved,76.0,82.0,3,None,Customer Success
+REQ-0236,Reporting,Implemented,72.0,100.0,2,None,Customer Success
+REQ-0237,Functional,Draft,66.0,61.0,2,None,Customer Success
+REQ-0238,Business,Approved,99.0,96.0,1,Missing acceptance criteria,Product
+REQ-0239,Nonfunctional,Implemented,91.0,87.0,0,Ambiguous,Product
+REQ-0240,Business,Approved,83.0,79.0,3,Conflicting rule,Finance

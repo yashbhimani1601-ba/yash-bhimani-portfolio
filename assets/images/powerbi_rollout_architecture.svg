@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" role="img" aria-label="Power BI enterprise architecture: Microsoft Entra ID identity, Fabric capacity tenant with Dev, Test and Production workspaces, on-premises data gateway cluster, and on-premises data sources">
+<defs>
+<linearGradient id="cloud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6bff" stop-opacity=".10"/><stop offset="1" stop-color="#2f6bff" stop-opacity=".02"/></linearGradient>
+<linearGradient id="onprem" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#19a7a0" stop-opacity=".12"/><stop offset="1" stop-color="#19a7a0" stop-opacity=".02"/></linearGradient>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#607087"/></marker>
+</defs>
+<style>
+.t{font-family:Inter,Segoe UI,Arial,sans-serif}
+.h{font-size:13px;font-weight:700;fill:#0b1f3a}
+.s{font-size:10.5px;fill:#607087}
+.zone{font-size:11px;font-weight:700;letter-spacing:.09em;fill:#607087}
+.box{fill:#fff;stroke:#dbe4ef;stroke-width:1.5;rx:10}
+.line{stroke:#607087;stroke-width:1.6;fill:none}
+.dash{stroke:#607087;stroke-width:1.6;fill:none;stroke-dasharray:5 4}
+.lbl{font-size:9.5px;fill:#607087}
+</style>
+
+<rect x="18" y="14" width="864" height="300" rx="16" fill="url(#cloud)" stroke="#2f6bff" stroke-opacity=".25"/>
+<text class="t zone" x="36" y="40">MICROSOFT CLOUD — FABRIC F64 CAPACITY</text>
+
+<rect class="box" x="36" y="56" width="200" height="72"/>
+<text class="t h" x="52" y="82">Microsoft Entra ID</text>
+<text class="t s" x="52" y="99">Security groups, MFA,</text>
+<text class="t s" x="52" y="114">joiner-mover-leaver sync</text>
+
+<rect class="box" x="262" y="56" width="200" height="72"/>
+<text class="t h" x="278" y="82">Tenant admin settings</text>
+<text class="t s" x="278" y="99">Publish to web disabled,</text>
+<text class="t s" x="278" y="114">certification, audit log on</text>
+
+<rect class="box" x="488" y="56" width="200" height="72"/>
+<text class="t h" x="504" y="82">Purview labels</text>
+<text class="t s" x="504" y="99">Sensitivity classification</text>
+<text class="t s" x="504" y="114">and DLP enforcement</text>
+
+<rect class="box" x="714" y="56" width="150" height="72"/>
+<text class="t h" x="730" y="82">Capacity</text>
+<text class="t h" x="730" y="99">Metrics</text>
+<text class="t s" x="730" y="116">CU and throttling</text>
+
+<text class="t zone" x="36" y="168">WORKSPACE TOPOLOGY PER BUSINESS DOMAIN</text>
+
+<rect class="box" x="36" y="182" width="228" height="106" stroke="#4ca6ff" stroke-width="2"/>
+<text class="t h" x="52" y="207">WS-Finance-Dev</text>
+<text class="t s" x="52" y="225">Contributors build freely</text>
+<text class="t s" x="52" y="241">No consumers</text>
+<text class="t s" x="52" y="264">SG-PBI-Finance-Contributors</text>
+
+<rect class="box" x="292" y="182" width="228" height="106" stroke="#ef8b3a" stroke-width="2"/>
+<text class="t h" x="308" y="207">WS-Finance-Test</text>
+<text class="t s" x="308" y="225">Business UAT validation</text>
+<text class="t s" x="308" y="241">Read-only for testers</text>
+<text class="t s" x="308" y="264">SG-PBI-Finance-Members</text>
+
+<rect class="box" x="548" y="182" width="228" height="106" stroke="#23865e" stroke-width="2"/>
+<text class="t h" x="564" y="207">WS-Finance-Prod</text>
+<text class="t s" x="564" y="225">App published to audiences</text>
+<text class="t s" x="564" y="241">Row-level security applied</text>
+<text class="t s" x="564" y="264">SG-PBI-Finance-Viewers</text>
+
+<path class="line" d="M264 214 L288 214" marker-end="url(#ar)"/>
+<path class="line" d="M520 214 L544 214" marker-end="url(#ar)"/>
+<text class="t lbl" x="252" y="240">deployment</text>
+<text class="t lbl" x="256" y="254">pipeline</text>
+
+<rect x="18" y="336" width="864" height="208" rx="16" fill="url(#onprem)" stroke="#19a7a0" stroke-opacity=".3"/>
+<text class="t zone" x="36" y="362">ON-PREMISES NETWORK</text>
+
+<rect class="box" x="292" y="378" width="316" height="76" stroke="#19a7a0" stroke-width="2"/>
+<text class="t h" x="308" y="404">On-premises data gateway cluster</text>
+<text class="t s" x="308" y="422">GW-PROD-01 (primary) + GW-PROD-02 (secondary)</text>
+<text class="t s" x="308" y="438">Credentials stored and encrypted at the gateway</text>
+
+<path class="dash" d="M450 378 L450 300" marker-end="url(#ar)"/>
+<text class="t lbl" x="458" y="330">443 / 5671-5672 / 9350-9354 outbound</text>
+
+<rect class="box" x="36" y="472" width="180" height="56"/>
+<text class="t h" x="52" y="496">SQL Server</text>
+<text class="t s" x="52" y="513">FinanceDW — Import</text>
+
+<rect class="box" x="234" y="472" width="180" height="56"/>
+<text class="t h" x="250" y="496">Operational DB</text>
+<text class="t s" x="250" y="513">DirectQuery — live</text>
+
+<rect class="box" x="432" y="472" width="180" height="56"/>
+<text class="t h" x="448" y="496">Oracle ERP</text>
+<text class="t s" x="448" y="513">Nightly import</text>
+
+<rect class="box" x="630" y="472" width="180" height="56"/>
+<text class="t h" x="646" y="496">File share</text>
+<text class="t s" x="646" y="513">Budget workbooks</text>
+
+<path class="line" d="M126 472 L126 456 L292 456 L292 428" marker-end="url(#ar)"/>
+<path class="line" d="M324 472 L324 462 L340 462" marker-end="url(#ar)"/>
+<path class="line" d="M522 472 L522 462 L560 462 L560 456" marker-end="url(#ar)"/>
+<path class="line" d="M720 472 L720 456 L608 456 L608 428" marker-end="url(#ar)"/>
+</svg>

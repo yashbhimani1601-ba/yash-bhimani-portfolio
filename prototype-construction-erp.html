@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><script>if(new URLSearchParams(location.search).get('embed')==='1'){document.documentElement.classList.add('embed')}</script>
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Construction ERP — Lead to Handover | Yash Bhimani</title>
+<meta content="Interactive prototype of an end-to-end construction ERP: CRM lead intake, quotation, sales order, procurement, material inventory, site execution, document generation, and customer handover." name="description"/>
+<link href="https://yashbhimani1601-ba.github.io/yash-bhimani-portfolio/prototype-construction-erp.html" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="https://yashbhimani1601-ba.github.io/yash-bhimani-portfolio/prototype-construction-erp.html" property="og:url"/>
+<meta content="Construction ERP — Lead to Handover prototype" property="og:title"/>
+<meta content="Move a sample construction project from lead through quotation, procurement, execution, and handover, generating documents at every stage." property="og:description"/>
+<meta content="https://yashbhimani1601-ba.github.io/yash-bhimani-portfolio/assets/images/og-card.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/><meta content="Yash Bhimani" name="author"/>
+<link href="assets/images/yb-logo.svg" rel="icon" type="image/svg+xml"/><link href="favicon.ico" rel="alternate icon" sizes="16x16 32x32 48x48"/><link href="assets/images/yb-logo.png" rel="apple-touch-icon"/>
+<style>
+:root{--navy:#0b1f3a;--blue:#2f6bff;--sky:#4ca6ff;--teal:#19a7a0;--orange:#ef8b3a;--red:#d84a5b;--green:#23865e;
+--bg:#f4f7fb;--surface:#fff;--surface2:#eef3f9;--text:#172033;--muted:#607087;--border:#dbe4ef;--radius:16px}
+[data-theme="dark"]{--navy:#eaf2ff;--blue:#78a6ff;--sky:#82c0ff;--teal:#5fd0c8;--orange:#ffb06b;--red:#ff7f8d;--green:#4fd39a;
+--bg:#07111f;--surface:#0d1a2b;--surface2:#132238;--text:#edf4ff;--muted:#a9bad0;--border:#263a53}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+a{color:var(--blue)}
+.app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}
+.sidebar{position:sticky;top:0;height:100vh;overflow:auto;background:var(--surface);border-right:1px solid var(--border);padding:19px 15px;display:flex;flex-direction:column;gap:13px}
+.brand{display:flex;gap:10px;align-items:center}
+.logo{width:41px;height:41px;border-radius:11px;background:linear-gradient(135deg,var(--orange),var(--teal));color:#fff;display:grid;place-items:center;font-weight:800}
+.brand b{display:block;font-size:.95rem;color:var(--navy)}.brand span{font-size:.72rem;color:var(--muted)}
+.demo-pill{display:flex;align-items:center;gap:8px;font-size:.71rem;color:var(--muted);background:var(--surface2);border:1px solid var(--border);border-radius:99px;padding:6px 10px}
+.demo-dot{width:8px;height:8px;border-radius:50%;background:var(--teal)}
+.nav-label{font-size:.65rem;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin:5px 0 -3px 6px}
+.nav-list{display:flex;flex-direction:column;gap:4px}
+.nav-btn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:9px 11px;color:var(--text);font-size:.86rem}
+.nav-btn:hover{background:var(--surface2)}.nav-btn.active{background:var(--blue);color:#fff}
+.nav-btn .ico{width:19px;text-align:center}
+.sidebar-footer{margin-top:auto;font-size:.72rem;color:var(--muted);border-top:1px solid var(--border);padding-top:12px}
+.main{min-width:0;display:flex;flex-direction:column}
+.topbar{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--border);padding:12px 20px;display:flex;align-items:center;gap:13px}
+.page-title b{display:block;color:var(--navy);font-size:1rem}.page-title span{font-size:.75rem;color:var(--muted)}
+.top-actions{margin-left:auto;display:flex;gap:8px;align-items:center}
+.icon-btn{background:var(--surface2);border:1px solid var(--border);border-radius:9px;width:38px;height:38px;color:var(--text)}
+.menu-btn{display:none}
+.btn{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:8px 14px;color:var(--text);font-size:.83rem;text-decoration:none}
+.btn:hover{border-color:var(--blue);text-decoration:none}
+.btn-primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn-sm{padding:5px 10px;font-size:.77rem}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.content{padding:21px;max-width:1240px;width:100%;margin:0 auto}
+.view{display:none}.view.active{display:block;animation:f .26s ease}
+@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.view-head{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;margin-bottom:16px}
+.view-head>div:first-child{flex:1 1 320px;min-width:0}
+.view-head h1{margin:0 0 5px;font-size:1.45rem;color:var(--navy)}
+.view-head p{margin:0;color:var(--muted);font-size:.88rem;max-width:760px}
+.view-actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;flex:0 0 auto;align-self:flex-start}
+.grid{display:grid;gap:13px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+.card h2{margin:0 0 3px;font-size:.98rem;color:var(--navy)}
+.card h3{margin:0 0 7px;font-size:.9rem;color:var(--navy)}
+.subtle{color:var(--muted);font-size:.78rem;margin:0 0 10px}
+.metric .label{font-size:.68rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.metric b{display:block;font-size:1.55rem;color:var(--navy);margin:3px 0}
+.metric .delta{font-size:.74rem;color:var(--muted)}
+.pill{display:inline-block;font-size:.71rem;border-radius:99px;padding:3px 10px;font-weight:600}
+.pill-green{background:rgba(35,134,94,.13);color:var(--green)}
+.pill-orange{background:rgba(239,139,58,.15);color:var(--orange)}
+.pill-red{background:rgba(216,74,91,.14);color:var(--red)}
+.pill-blue{background:rgba(47,107,255,.13);color:var(--blue)}
+.pill-grey{background:var(--surface2);color:var(--muted)}
+.row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--border);font-size:.84rem}
+.row:last-child{border-bottom:0}.row span{color:var(--muted)}.row b{text-align:right}
+table{width:100%;border-collapse:collapse;font-size:.82rem}
+th{text-align:left;font-size:.67rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:9px;border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:9px;border-bottom:1px solid var(--border)}
+tr:last-child td{border-bottom:0}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.field{margin-bottom:10px}
+.field label{display:block;font-size:.73rem;color:var(--muted);margin-bottom:4px}
+input,select,textarea{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:8px 10px;color:var(--text)}
+input:focus,select:focus{outline:2px solid var(--blue);outline-offset:1px}
+.stage-rail{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:15px}
+.stage{font-size:.75rem;padding:6px 12px;border-radius:99px;border:1px solid var(--border);background:var(--surface2);color:var(--muted)}
+.stage.done{background:rgba(35,134,94,.12);border-color:transparent;color:var(--green);font-weight:600}
+.stage.current{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+.arrow{color:var(--muted);font-size:.78rem}
+.node{display:flex;gap:11px;align-items:center;padding:11px;border:1px solid var(--border);border-radius:11px;background:var(--surface2);margin-bottom:8px}
+.node .dot{width:10px;height:10px;border-radius:50%;flex:none}
+.dot.green{background:var(--green)}.dot.orange{background:var(--orange)}.dot.red{background:var(--red)}.dot.blue{background:var(--blue)}.dot.grey{background:var(--muted)}
+.node .ninfo{flex:1;min-width:0}
+.node .ninfo b{display:block;font-size:.85rem}
+.node .ninfo small{color:var(--muted);font-size:.75rem}
+.bar-row{display:grid;grid-template-columns:160px 1fr 58px;gap:10px;align-items:center;margin-bottom:8px;font-size:.8rem}
+.bar-track{height:9px;background:var(--surface2);border-radius:99px;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--orange),var(--teal));border-radius:99px}
+.bar-value{text-align:right;font-weight:600;font-size:.78rem}
+.doc{background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:20px;font-size:.83rem;overflow-x:auto}
+.doc h2{border-bottom:2px solid var(--navy);padding-bottom:6px;margin-top:0;font-size:1.02rem}
+.doc h3{margin:17px 0 6px;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.doc table{min-width:420px}
+.empty{padding:24px;text-align:center;color:var(--muted);font-size:.82rem;border:1px dashed var(--border);border-radius:11px}
+.notice{background:var(--surface2);border-left:3px solid var(--orange);border-radius:9px;padding:11px 13px;font-size:.78rem;margin-top:12px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:10px 19px;border-radius:99px;font-size:.82rem;opacity:0;pointer-events:none;transition:.22s;z-index:80}
+[data-theme="dark"] .toast{background:var(--blue)}
+.toast.show{opacity:1;transform:translateX(-50%)}
+html.embed .sidebar,html.embed .topbar{display:none!important}
+html.embed .app{display:block}
+html{-webkit-text-size-adjust:100%}body{overflow-x:hidden}
+img,svg,canvas,iframe{max-width:100%}
+@media(max-width:900px){
+ .app{grid-template-columns:1fr}
+ .sidebar{position:fixed;z-index:60;left:-270px;transition:.25s;width:250px}
+ .sidebar.open{left:0}
+ .menu-btn{display:block}
+ .g2,.g3,.g4{grid-template-columns:1fr}
+ .content{padding:14px}
+}
+@media(max-width:640px){
+ input,select,textarea{font-size:16px}
+ .btn,.icon-btn,.nav-btn{min-height:44px}
+ .btn-sm{min-height:36px}
+ .view-actions{width:100%}.view-actions .btn{flex:1}
+ .bar-row{grid-template-columns:104px 1fr 48px}
+ .row{flex-direction:column;gap:2px}.row b{text-align:left}
+ .arrow{display:none}
+ table{font-size:.77rem}th,td{padding:8px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== MODULES ADDED: CRM, FOLLOW-UPS, MARKETING, MAP, COMPARISON ===== */
+.badge{margin-left:auto;font-size:.66rem;background:var(--red);color:#fff;border-radius:99px;padding:1px 7px;font-weight:700}
+.nav-btn.active .badge{background:rgba(255,255,255,.28)}
+.g23{grid-template-columns:1fr 2fr}.g32{grid-template-columns:2fr 1fr}
+.pill-purple{background:rgba(122,92,240,.13);color:#7a5cf0}
+.dot.purple{background:#7a5cf0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0}
+.tab{font-size:.78rem;padding:7px 14px;border-radius:99px;border:1px solid var(--border);background:var(--surface);color:var(--muted)}
+.tab.active{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+tbody tr.clickable{cursor:pointer}tbody tr.clickable:hover{background:var(--surface2)}
+.err{border-color:var(--red)!important}
+.map-wrap{background:var(--surface2);border:1px solid var(--border);border-radius:13px;padding:10px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.land{fill:var(--surface);stroke:var(--border);stroke-width:1}
+[data-theme="dark"] .land{fill:#16283f}
+.grat{stroke:var(--border);stroke-width:.5;opacity:.5;fill:none}
+.mk{cursor:pointer}.mk:hover circle{stroke:var(--navy);stroke-width:2}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.74rem;color:var(--muted);margin-top:9px}
+.legend i{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:5px}
+.cmp-col{border:1px solid var(--border);border-radius:12px;padding:13px;background:var(--surface2)}
+.cmp-col h4{margin:0 0 3px;font-size:.9rem;color:var(--navy)}
+.best{color:var(--green);font-weight:700}
+.spark{display:flex;align-items:flex-end;gap:2px;height:34px;margin-bottom:8px}
+.spark i{flex:1;background:var(--blue);border-radius:2px 2px 0 0}
+.nav-label{font-size:.64rem;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin:7px 0 -2px 6px}
+@media(max-width:980px){.g23,.g32{grid-template-columns:1fr}}
+
+/* ===== IN-FRAME SIDEBAR: keep nav usable when embedded in the Prototype Lab ===== */
+.sidebar{scrollbar-width:thin}
+@media(min-width:901px){.sidebar{max-height:100vh}}
+
+
+/* ===== Guided, responsive standalone prototype experience ===== */
+html,body{max-width:100%;overflow-x:clip}
+.app{grid-template-columns:clamp(245px,16vw,285px) minmax(0,1fr)}
+.main,.content,.view,.grid>*,.split>*{min-width:0}
+.content{max-width:none;width:100%;padding:clamp(15px,2vw,30px)}
+.grid-4,.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr))}
+.grid-3,.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.grid-2,.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.table-wrap{max-width:100%;overflow:auto;-webkit-overflow-scrolling:touch}
+.prototype-overview{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(240px,.8fr);gap:14px;margin:0 0 18px}
+.overview-card{border:1px solid var(--border);border-radius:16px;background:var(--surface);padding:clamp(16px,2vw,23px);box-shadow:0 8px 28px rgba(11,31,58,.055);min-width:0}
+.overview-card h2{margin:.25rem 0 .5rem;color:var(--navy);font-size:clamp(1.2rem,2vw,1.65rem)}
+.overview-card p{margin:.3rem 0;color:var(--muted)}
+.overview-label{display:block;color:var(--blue);font-size:.7rem;font-weight:900;text-transform:uppercase;letter-spacing:.09em}
+.overview-steps{display:grid;gap:8px;margin:12px 0 0;counter-reset:overview}
+.overview-step{counter-increment:overview;display:grid;grid-template-columns:28px 1fr;gap:9px;align-items:start;color:var(--muted);font-size:.84rem}
+.overview-step:before{content:counter(overview);width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--blue);color:#fff;font-weight:900}
+.overview-tools{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.overview-tool{border:1px solid var(--border);border-radius:999px;background:var(--surface2);padding:.24rem .52rem;font-size:.72rem;font-weight:800}
+.overview-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.demo-technology{border-top:1px solid var(--border);padding-top:10px;font-size:.78rem!important}
+html.embed .prototype-overview{display:none}
+html.embed .sidebar,html.embed .topbar{display:none!important}
+html.embed .app{display:block;min-height:0}
+html.embed .content{max-width:none;margin:0;padding:14px}
+@media(max-width:1050px){.app{grid-template-columns:1fr}.sidebar{position:fixed;left:-310px;width:min(290px,88vw);transition:left .25s}.sidebar.open{left:0;box-shadow:var(--shadow)}.menu-btn,.menu{display:inline-grid}.prototype-overview{grid-template-columns:1fr}.split,.split-equal,.rfid-console,.route-shell,.scan-layout{grid-template-columns:1fr}}
+@media(max-width:680px){input,select,textarea{font-size:16px}.content{padding:13px}.topbar{padding:10px 12px}.view-head{flex-direction:column;align-items:flex-start}.view-actions,.view-head>.actions{width:100%;display:grid;grid-template-columns:1fr}.view-actions>*,.view-head>.actions>*{width:100%}.grid-4,.grid-3,.grid-2,.g4,.g3,.g2,.task-board,.product-grid{grid-template-columns:1fr}.top-actions .desktop-only{display:none}.page-title span,.top-title span{display:none}.overview-actions{display:grid}.overview-actions .btn{width:100%}.bar-row{grid-template-columns:minmax(78px,95px) minmax(0,1fr) 40px}.toolbar{align-items:stretch}.toolbar>*{max-width:100%}.search{min-width:0;width:100%}}
+
+.standalone-journey{position:sticky;top:0;z-index:55;display:grid;grid-template-columns:auto auto minmax(180px,1fr) auto;gap:8px;align-items:center;padding:8px 16px;background:color-mix(in srgb,var(--surface) 96%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.standalone-journey a{min-height:44px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:10px;padding:.5rem .7rem;background:var(--surface);color:var(--text);font-size:.76rem;font-weight:850;text-decoration:none}.standalone-journey a:hover{border-color:var(--blue);color:var(--blue)}
+.standalone-current{min-width:0;color:var(--muted);font-size:.75rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px}.standalone-current b{color:var(--navy)}
+@media(max-width:760px){.standalone-journey{grid-template-columns:1fr 1fr;top:0}.standalone-current{grid-column:1/-1;grid-row:1;padding:0}.standalone-next{grid-column:1/-1}.standalone-journey a{font-size:.71rem;white-space:normal;text-align:center}}
+</style></head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+<div class="brand"><div class="logo">EP</div><div><b>Construction ERP</b><span>Lead to handover</span></div></div>
+<div class="demo-pill"><span class="demo-dot"></span><span>Sample-data demo</span></div>
+<div class="nav-label">Modules</div>
+<nav aria-label="ERP navigation" class="nav-list" id="navList"></nav>
+<div class="sidebar-footer">Built by <strong>Yash Bhimani</strong><br/>Business Systems Analyst<br/><br/><a href="project-erp.html">← Back to project story</a></div>
+</aside>
+<main class="main">
+<header class="topbar">
+<button aria-label="Open navigation" class="icon-btn menu-btn" id="menuBtn">☰</button>
+<div class="page-title"><b id="pageTitle">Operations Dashboard</b><span id="pageSub">Pipeline, projects, and department health</span></div>
+<div class="top-actions"><button class="btn" id="resetBtn">Reset demo</button><button aria-label="Switch theme" class="icon-btn" id="themeBtn">◐</button></div>
+</header><nav aria-label="Prototype navigation" class="standalone-journey"><a href="project-erp.html" id="standaloneBack">← Project story</a><a href="prototype-lab.html">Prototype Library</a><span class="standalone-current">Current demo: <b>Construction ERP</b></span><a class="standalone-next" href="prototype-powerbi-rollout.html" id="standaloneNext">Next: Power BI rollout →</a></nav>
+<div class="content">
+<section class="view active" data-view="dashboard">
+<div class="view-head"><div><h1>Operations dashboard</h1><p>A sample mid-size contractor ("Meridian Builders", 19 users across 5 departments) running one connected system instead of handwritten registers, templates, and spreadsheets. Every module below is live.</p></div><div class="view-actions"><button class="btn btn-primary" data-go="lifecycle">Open project lifecycle</button></div></div>
+<div class="grid g4" id="dashMetrics"></div>
+<div class="grid g3" style="margin-top:13px">
+<article class="card"><h2>Projects by stage</h2><p class="subtle">Where the current pipeline sits across the eight-stage lifecycle.</p><div id="stageBars"></div></article>
+<article class="card"><h2>Lead source performance</h2><p class="subtle">Where customers actually come from, and what they are worth.</p><div id="sourceBars"></div></article><article class="card"><h2>Attention required</h2><p class="subtle">Generated from live project and stock state.</p><div id="alertList"></div></article>
+</div>
+<article class="card" style="margin-top:13px"><h2>What replaced what</h2><p class="subtle">The business case, stated plainly.</p>
+<div class="table-wrap"><table><thead><tr><th>Before</th><th>After</th><th>Department</th></tr></thead><tbody>
+<tr><td>Handwritten enquiry register</td><td>CRM lead intake with source tracking</td><td>Sales</td></tr>
+<tr><td>Quotation retyped in Word each time</td><td>Rate-card driven quotation generation</td><td>Sales / Estimation</td></tr>
+<tr><td>Purchase decisions from memory</td><td>BOM-driven requirement against live stock</td><td>Procurement</td></tr>
+<tr><td>Stock counted at month end</td><td>Goods receipt and issue posted per site</td><td>Stores</td></tr>
+<tr><td>Progress reported verbally</td><td>Stage completion with dated evidence</td><td>Site execution</td></tr>
+<tr><td>12 reports rebuilt by hand weekly</td><td>Automated from one data source</td><td>Management</td></tr>
+</tbody></table></div></article>
+</section>
+<section class="view" data-view="crm">
+<div class="view-head"><div><h1>CRM — customers and enquiries</h1><p>Create a customer, capture where they came from, and see the whole relationship: enquiries, follow-ups, and value. This is the front door of the ERP — everything downstream depends on it being captured once, properly.</p></div>
+<div class="view-actions"><select id="crmFilter" style="width:auto"><option value="all">All statuses</option><option>Lead</option><option>Qualified</option><option>Negotiation</option><option>Won</option><option>Lost</option></select><input id="crmSearch" placeholder="Search name, city, phone" style="width:190px"/></div></div>
+<div class="grid g4" id="crmMetrics" style="margin-bottom:13px"></div>
+<div class="grid g23">
+<article class="card"><h2>New customer</h2><p class="subtle">Validated on save. Try leaving a required field blank.</p>
+<div class="field"><label>Full name *</label><input id="cName" placeholder="e.g. Ravi Enterprises"/></div>
+<div class="field"><label>Email *</label><input id="cEmail" placeholder="name@example.com"/></div>
+<div class="field"><label>Phone *</label><input id="cPhone" placeholder="+91 98250 00000"/></div>
+<div class="field"><label>Country</label><select id="cCountry"></select></div>
+<div class="field"><label>Customer type</label><select id="cType"><option>Individual buyer</option><option>NRI investor</option><option>Corporate</option><option>Government</option><option>Channel partner</option></select></div>
+<div class="field"><label>Enquiry source</label><select id="cSource"><option>Instagram Ads</option><option>Facebook Ads</option><option>Google Ads</option><option>LinkedIn Ads</option><option>Referral</option><option>Site walk-in</option><option>Broker</option><option>Repeat client</option></select></div>
+<div class="field"><label>Interested in</label><select id="cInterest"><option>Residential tower</option><option>Commercial complex</option><option>Industrial shed</option><option>Villa scheme</option></select></div>
+<div class="field"><label>Budget (Rs lakh)</label><input id="cBudget" type="number" value="85"/></div>
+<div class="field"><label>Assign to</label><select id="cOwner"><option>Priya Shah</option><option>Amit Desai</option><option>Neha Joshi</option></select></div>
+<button class="btn btn-primary" id="saveCustomerBtn" style="width:100%">Create customer and schedule first follow-up</button>
+<div class="notice">Creating a customer automatically raises a follow-up due in 2 days against the selected owner. That one rule is what stopped enquiries going cold.</div></article>
+<article class="card"><h2>Customer register</h2><p class="subtle" id="crmCount"></p>
+<div class="table-wrap"><table><thead><tr><th>Customer</th><th>Type</th><th>Location</th><th>Source</th><th>Budget</th><th>Status</th></tr></thead><tbody id="crmTable"></tbody></table></div>
+<div id="crmDetail" style="margin-top:13px"></div></article>
+</div>
+</section>
+<section class="view" data-view="followups">
+<div class="view-head"><div><h1>Follow-up management</h1><p>Every enquiry gets an owner and a due date. Log an outcome and the system either schedules the next action or closes the loop and moves the customer's status. Overdue follow-ups are the best predictor of lost revenue in this business.</p></div>
+<div class="view-actions"><div class="tabs"><button class="tab active" data-fu="due">Due &amp; overdue</button><button class="tab" data-fu="upcoming">Upcoming</button><button class="tab" data-fu="done">Completed</button></div></div></div>
+<div class="grid g4" id="fuMetrics" style="margin-bottom:13px"></div>
+<div class="grid g32">
+<article class="card"><h2 id="fuTitle">Follow-up queue</h2><p class="subtle">Click a row to log the outcome.</p>
+<div class="table-wrap"><table><thead><tr><th>Customer</th><th>Type</th><th>Due</th><th>Owner</th><th>Status</th></tr></thead><tbody id="fuTable"></tbody></table></div></article>
+<article class="card"><h2>Log outcome</h2><div id="fuPanel"><div class="empty">Select a follow-up from the queue.</div></div></article>
+</div>
+<article class="card" style="margin-top:13px"><h2>Pipeline by status</h2><p class="subtle">Where the whole customer register currently sits.</p><div id="funnelBars"></div>
+<div class="notice"><b>Requirement that came out of discovery:</b> sales asked for a "call list". Mapping the process showed the problem was not the list — nobody owned the outcome. An owner and a due date fixed more than a better list would have.</div></article>
+</section>
+<section class="view" data-view="marketing">
+<div class="view-head"><div><h1>Social media and ad performance</h1><p>Spend, reach, and cost per lead by platform, joined to the CRM so a campaign is judged on customers won rather than clicks bought. Move a budget slider to model the effect before committing.</p></div>
+<div class="view-actions"><select id="mkPeriod" style="width:auto"><option>Last 30 days</option><option>Last 90 days</option><option>Year to date</option></select></div></div>
+<div class="grid g4" id="mkMetrics" style="margin-bottom:13px"></div>
+<div class="grid g2">
+<article class="card"><h2>Campaign performance</h2><p class="subtle">Click a campaign to model a budget change.</p>
+<div class="table-wrap"><table><thead><tr><th>Campaign</th><th>Platform</th><th>Spend</th><th>Leads</th><th>CPL</th><th>Won</th><th>ROAS</th></tr></thead><tbody id="mkTable"></tbody></table></div></article>
+<article class="card"><h2 id="mkPanelTitle">Budget simulator</h2><div id="mkPanel"><div class="empty">Select a campaign to model a budget change.</div></div></article>
+</div>
+<div class="grid g2" style="margin-top:13px">
+<article class="card"><h2>Cost per lead by platform</h2><p class="subtle">Lower is better. Reach is worthless if it does not convert.</p><div id="cplBars"></div></article>
+<article class="card"><h2>Funnel by platform</h2><p class="subtle">Impressions through to customers won.</p><div class="table-wrap"><table><thead><tr><th>Platform</th><th>Impressions</th><th>Clicks</th><th>CTR</th><th>Leads</th><th>Won</th><th>Conv.</th></tr></thead><tbody id="platTable"></tbody></table></div></article>
+</div>
+</section>
+<section class="view" data-view="map">
+<div class="view-head"><div><h1>Where our customers are</h1><p>Overseas buyers are a large share of residential sales. Plotting the register geographically changed which time zones the sales team covered and which currencies appeared in quotations.</p></div>
+<div class="view-actions"><select id="mapType" style="width:auto"><option value="all">All customer types</option><option>Individual buyer</option><option>NRI investor</option><option>Corporate</option><option>Government</option><option>Channel partner</option></select>
+<select id="mapStatus" style="width:auto"><option value="all">All statuses</option><option>Lead</option><option>Qualified</option><option>Negotiation</option><option>Won</option><option>Lost</option></select></div></div>
+<div class="grid g4" id="mapMetrics" style="margin-bottom:13px"></div>
+<div class="card"><div class="map-wrap"><svg aria-label="World map of customer locations" id="worldMap" role="img" style="width:100%;min-width:600px;height:auto" viewbox="0 0 1000 500"></svg></div>
+<div class="legend" id="mapLegend"></div><div id="mapTip" style="margin-top:11px"></div></div>
+<div class="grid g2" style="margin-top:13px">
+<article class="card"><h2>Customers by country</h2><div id="countryBars"></div></article>
+<article class="card"><h2>Enquiry value by region</h2><p class="subtle">Total enquiry budget, not booked revenue.</p><div id="regionBars"></div>
+<div class="notice">The map is not decoration. Seeing a large share of pipeline value sitting outside the country is what justified evening sales cover and multi-currency quotations.</div></article>
+</div>
+</section>
+<section class="view" data-view="compare">
+<div class="view-head"><div><h1>Project comparison</h1><p>Put projects side by side on value, cost, margin, progress, and material exposure. The best value in each comparable row is highlighted. This is the view that settles arguments about which project is actually performing.</p></div>
+<div class="view-actions"><select id="cmpA" style="width:auto"></select><select id="cmpB" style="width:auto"></select><select id="cmpC" style="width:auto"></select></div></div>
+<div id="cmpOut"></div>
+</section>
+<section class="view" data-view="lifecycle">
+<div class="view-head"><div><h1>Project lifecycle — lead to handover</h1><p>Create a sample project and advance it through all eight stages. Each stage enforces its own entry rule and generates the document that stage is responsible for.</p></div>
+<div class="view-actions"><button class="btn" id="newProjectBtn">New project</button></div></div>
+<div class="grid g3" style="margin-bottom:13px">
+<article class="card"><h3>Create a project</h3>
+<div class="field"><label>Client name</label><input id="pClient" value="Ravi Enterprises"/></div>
+<div class="field"><label>Project type</label><select id="pType"><option>Residential tower</option><option>Commercial complex</option><option>Industrial shed</option><option>Villa scheme</option></select></div>
+<div class="field"><label>Built-up area (sq ft)</label><input id="pArea" type="number" value="42000"/></div>
+<div class="field"><label>Lead source</label><select id="pSource"><option>Referral</option><option>Site enquiry</option><option>Broker</option><option>Repeat client</option></select></div>
+<button class="btn btn-primary" id="createProjectBtn" style="width:100%">Create and enter pipeline</button></article>
+<article class="card" style="grid-column:span 2"><h3>Project register</h3><p class="subtle">Select a project to work it through the lifecycle.</p><div id="projectList"></div></article>
+</div>
+<article class="card"><h2 id="lcTitle">Lifecycle</h2><div id="lcPanel"><div class="empty">Select or create a project.</div></div></article>
+</section>
+<section class="view" data-view="procurement">
+<div class="view-head"><div><h1>Procurement and materials</h1><p>Bill of materials explodes against live stock. Anything short becomes a purchase requirement with a lead-time-aware order date. Modelled on a catalogue of 3,000+ construction materials.</p></div></div>
+<div class="grid g4" id="procMetrics" style="margin-bottom:13px"></div>
+<div class="grid g2">
+<article class="card"><h2>Bill of materials</h2><p class="subtle">Requirement is driven by the built-up area of the selected project.</p><div id="bomPanel"><div class="empty">Select a project in the lifecycle module first.</div></div></article>
+<article class="card"><h2>Material master</h2><p class="subtle">Live stock, reorder level, lead time, and 90-day price trend.</p><div class="table-wrap"><table><thead><tr><th>Material</th><th>Stock</th><th>Reorder</th><th>Lead</th><th>Trend</th><th>Status</th></tr></thead><tbody id="matTable"></tbody></table></div></article>
+</div>
+</section>
+<section class="view" data-view="documents">
+<div class="view-head"><div><h1>Document generation</h1><p>Every document the ERP replaced a manual template with. Content is generated from the selected project's live data — change a stage or a quantity and regenerate.</p></div>
+<div class="view-actions"><select id="docType" style="width:auto"><option value="quotation">Quotation</option><option value="workorder">Work order</option><option value="grn">Goods receipt note</option><option value="invoice">Running account bill</option><option value="handover">Handover certificate</option></select><button class="btn btn-primary" id="genDocBtn">Generate</button></div></div>
+<div id="docOut"><div class="empty">Select a project in the lifecycle module, then generate a document.</div></div>
+</section>
+<section class="view" data-view="reports">
+<div class="view-head"><div><h1>Management reporting</h1><p>The 12 recurring reports that were previously rebuilt by hand, now derived from one source. Approximately 125 manual hours saved annually.</p></div></div>
+<div class="grid g4" id="repMetrics" style="margin-bottom:13px"></div>
+<div class="grid g2">
+<article class="card"><h2>Automated report register</h2><p class="subtle">Owner, frequency, and what replaced the manual version.</p><div class="table-wrap"><table><thead><tr><th>Report</th><th>Frequency</th><th>Owner</th><th>Replaced</th></tr></thead><tbody id="repTable"></tbody></table></div></article>
+<article class="card"><h2>Revenue and cost by project</h2><p class="subtle">Contract value against booked cost for live projects.</p><div id="repBars"><div class="empty">No projects yet.</div></div>
+<div class="notice"><b>Analyst note:</b> the reporting layer was deliberately built last. Automating a report before the underlying process is consistent just produces a faster wrong number.</div></article>
+</div>
+</section>
+</div></main></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const money=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const fmt=n=>Math.round(n).toLocaleString('en-IN');
+function toast(t){const x=$('#toast');x.textContent=t;x.classList.add('show');clearTimeout(window.__t);window.__t=setTimeout(()=>x.classList.remove('show'),2000)}
+
+const VIEWS=[['dashboard','▦','Operations Dashboard','Pipeline, projects, and department health','Overview'],
+['crm','◉','CRM & Customers','Create customers and track the relationship','Sales & marketing'],
+['followups','⏱','Follow-ups','Owned actions, due dates, and outcomes','Sales & marketing'],
+['marketing','◈','Social & Ad Performance','Spend, cost per lead, and ROAS by platform','Sales & marketing'],
+['map','⊕','Customer Map','Where buyers are, plotted by location','Sales & marketing'],
+['lifecycle','▫','Project Lifecycle','Lead through handover with stage gates','Delivery'],
+['compare','⇄','Project Comparison','Side-by-side value, cost, and margin','Delivery'],
+['procurement','⛏','Procurement & Materials','BOM explosion, stock, and purchase requirements','Delivery'],
+['documents','▤','Document Generation','Quotation, work order, GRN, bill, and handover','Delivery'],
+['reports','↗','Management Reporting','The 12 automated recurring reports','Management']];
+
+const STAGES=['Lead','Site survey','Quotation','Sales order','Procurement','Construction','Billing','Handover'];
+const STAGE_DOC={'Quotation':'quotation','Sales order':'workorder','Procurement':'grn','Billing':'invoice','Handover':'handover'};
+
+const MATERIALS=[
+ {code:'CEM-OPC53',name:'OPC 53 Grade Cement',unit:'bag',stock:420,reorder:600,lead:5,rate:410,trend:+6,per:0.40},
+ {code:'STL-TMT12',name:'TMT Steel Bar 12mm',unit:'kg',stock:18500,reorder:22000,lead:12,rate:62,trend:+9,per:3.20},
+ {code:'AGG-20MM',name:'Coarse Aggregate 20mm',unit:'cft',stock:9400,reorder:6000,lead:3,rate:48,trend:-2,per:1.30},
+ {code:'SND-RIV',name:'River Sand',unit:'cft',stock:3100,reorder:5000,lead:4,rate:72,trend:+14,per:0.90},
+ {code:'BRK-CLY',name:'Clay Brick',unit:'nos',stock:64000,reorder:40000,lead:6,rate:9,trend:+3,per:8.50},
+ {code:'TIL-VIT',name:'Vitrified Tile 600x600',unit:'sqft',stock:2200,reorder:4000,lead:18,rate:78,trend:+5,per:1.05},
+ {code:'PNT-EMU',name:'Interior Emulsion Paint',unit:'ltr',stock:640,reorder:500,lead:9,rate:265,trend:+1,per:0.09},
+ {code:'ELE-WIR',name:'Copper Wire 2.5sqmm',unit:'m',stock:5400,reorder:6000,lead:14,rate:34,trend:+11,per:1.60}];
+
+const REPORTS=[
+ ['Daily site progress','Daily','Site Engineer','Verbal standup notes'],
+ ['Material consumption','Daily','Stores In-charge','Handwritten issue slips'],
+ ['Purchase pending','Weekly','Procurement Head','Email chase list'],
+ ['Stock ageing','Weekly','Stores In-charge','Month-end physical count'],
+ ['Project cost vs budget','Weekly','Project Manager','Manual spreadsheet'],
+ ['Cash flow forecast','Weekly','Finance','Bank statement review'],
+ ['Client billing status','Fortnightly','Accounts','Invoice folder check'],
+ ['Labour deployment','Weekly','HR / Site','Muster roll register'],
+ ['Vendor performance','Monthly','Procurement Head','Not previously tracked'],
+ ['Sales pipeline','Weekly','Sales Head','Enquiry diary'],
+ ['Quotation conversion','Monthly','Sales Head','Not previously tracked'],
+ ['Management summary','Monthly','Director','Compiled from 6 files']];
+
+/* ================= ADDED MODULES ================= */
+const today=new Date('2026-08-09');
+const dISO=d=>d.toISOString().slice(0,10);
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const lakh=n=>'\u20b9'+(n/1e5).toFixed(1)+'L';
+const pctOf=(a,b)=>b?((a/b)*100):0;
+const COUNTRIES=[['India',22.6,78.9,'Domestic'],['United Arab Emirates',24.4,54.4,'Middle East'],
+ ['United States',38.9,-96.0,'North America'],['United Kingdom',52.4,-1.5,'Europe'],
+ ['Canada',56.1,-106.3,'North America'],['Australia',-25.3,133.8,'Asia Pacific'],
+ ['Singapore',1.35,103.8,'Asia Pacific'],['Kenya',-0.02,37.9,'Africa'],
+ ['Germany',51.2,10.4,'Europe'],['Saudi Arabia',23.9,45.1,'Middle East'],
+ ['Oman',21.5,55.9,'Middle East'],['New Zealand',-40.9,174.9,'Asia Pacific'],
+ ['South Africa',-30.6,22.9,'Africa'],['Qatar',25.4,51.2,'Middle East']];
+const CO=Object.fromEntries(COUNTRIES.map(c=>[c[0],{lat:c[1],lng:c[2],region:c[3]}]));
+const STATUSES=['Lead','Qualified','Negotiation','Won','Lost'];
+const FU_TYPES=['Call','Site visit','Email','WhatsApp','Meeting'];
+const SEED_CUST=[
+['Sunrise Developers','ops@sunrise.example','+91 98250 11111','India','Corporate','Referral','Commercial complex',920,'Won','Priya Shah',-140],
+['Rajesh Mehta','r.mehta@example.com','+971 50 111 2222','United Arab Emirates','NRI investor','Instagram Ads','Residential tower',180,'Won','Amit Desai',-95],
+['Kalpana Estates','contact@kalpana.example','+91 79 4000 1111','India','Corporate','Repeat client','Villa scheme',640,'Won','Priya Shah',-210],
+['Anita Patel','anita.p@example.com','+1 408 555 0100','United States','NRI investor','Facebook Ads','Villa scheme',260,'Negotiation','Neha Joshi',-40],
+['Nova Logistics','pm@novalog.example','+91 265 200 3000','India','Corporate','Google Ads','Industrial shed',430,'Won','Amit Desai',-120],
+['Deepak Shah','d.shah@example.co.uk','+44 20 7946 0000','United Kingdom','NRI investor','Instagram Ads','Residential tower',150,'Qualified','Neha Joshi',-22],
+['Harpreet Singh','h.singh@example.ca','+1 416 555 0142','Canada','NRI investor','Facebook Ads','Residential tower',195,'Negotiation','Priya Shah',-31],
+['Meridian Infra Pvt Ltd','tenders@meridian.example','+91 22 6100 0000','India','Corporate','Broker','Commercial complex',1150,'Lead','Amit Desai',-9],
+['Vikram Reddy','v.reddy@example.com.au','+61 2 8000 1000','Australia','NRI investor','LinkedIn Ads','Villa scheme',210,'Qualified','Neha Joshi',-17],
+['Sanjay Kapoor','s.kapoor@example.sg','+65 6100 2000','Singapore','NRI investor','Instagram Ads','Residential tower',175,'Won','Priya Shah',-64],
+['Gujarat Housing Board','projects@ghb.example','+91 79 2325 0000','India','Government','Referral','Residential tower',2400,'Negotiation','Amit Desai',-52],
+['Patel Brothers Ltd','info@patelbros.example','+254 20 200 1000','Kenya','Channel partner','LinkedIn Ads','Commercial complex',380,'Lead','Neha Joshi',-6],
+['Klaus Weber','k.weber@example.de','+49 30 2000 1000','Germany','Corporate','Google Ads','Industrial shed',310,'Lost','Priya Shah',-88],
+['Fatima Al Mansoori','f.mansoori@example.ae','+971 4 300 4000','United Arab Emirates','Individual buyer','Instagram Ads','Villa scheme',290,'Qualified','Amit Desai',-13],
+['Omar Al Balushi','o.balushi@example.om','+968 24 100 200','Oman','NRI investor','Facebook Ads','Residential tower',165,'Lead','Neha Joshi',-4],
+['Riyadh Holdings','contracts@riyadhh.example','+966 11 200 3000','Saudi Arabia','Corporate','Broker','Commercial complex',870,'Qualified','Priya Shah',-27],
+['Thabo Nkosi','t.nkosi@example.za','+27 11 100 2000','South Africa','Individual buyer','Google Ads','Villa scheme',140,'Lost','Amit Desai',-71],
+['Emily Carter','e.carter@example.nz','+64 9 300 1000','New Zealand','NRI investor','Instagram Ads','Residential tower',185,'Lead','Neha Joshi',-3],
+['Doha Estates WLL','info@dohaest.example','+974 4400 1000','Qatar','Corporate','LinkedIn Ads','Commercial complex',760,'Negotiation','Priya Shah',-35],
+['Meera Iyer','m.iyer@example.com','+1 732 555 0188','United States','NRI investor','Referral','Villa scheme',245,'Won','Amit Desai',-150]];
+const SEED_CAMP=[['Instagram Ads','Monsoon Launch \u2014 Reels',185000,742000,18600,96,'Active'],
+['Facebook Ads','NRI Investor Retargeting',142000,530000,11200,63,'Active'],
+['Google Ads','Search \u2014 3BHK Vadodara',218000,286000,14300,88,'Active'],
+['LinkedIn Ads','Corporate & Industrial',96000,124000,3100,24,'Active'],
+['Instagram Ads','Villa Scheme \u2014 Stories',74000,318000,7600,31,'Paused'],
+['Google Ads','Display \u2014 Remarketing',63000,410000,5200,19,'Paused']];
+function seedFollowups(){
+ const out=[];let n=1;
+ SEED_CUST.forEach((c,i)=>{
+  const id='CUS-'+(1001+i),owner=c[9],st=c[8];
+  if(st==='Won'||st==='Lost')out.push({id:'FU-'+(2000+n++),cust:id,type:FU_TYPES[i%5],due:dISO(addDays(today,-(i%20)-3)),owner,status:'Done',outcome:st==='Won'?'Converted':'Not interested',note:''});
+  else{out.push({id:'FU-'+(2000+n++),cust:id,type:FU_TYPES[i%5],due:dISO(addDays(today,(i%9)-4)),owner,status:'Open',outcome:'',note:''});
+   if(i%3===0)out.push({id:'FU-'+(2000+n++),cust:id,type:'Site visit',due:dISO(addDays(today,(i%11)+2)),owner,status:'Open',outcome:'',note:''});}
+ });
+ return out;
+}
+
+const DEFAULT=()=>({
+ projects:[
+  {id:'PRJ-2401',client:'Sunrise Developers',type:'Residential tower',area:56000,source:'Referral',stage:5,created:'2026-02-11',docs:[],rate:1850},
+  {id:'PRJ-2402',client:'Nova Logistics',type:'Industrial shed',area:31000,source:'Broker',stage:3,created:'2026-04-02',docs:[],rate:1420},
+  {id:'PRJ-2403',client:'Kalpana Estates',type:'Villa scheme',area:24000,source:'Repeat client',stage:7,created:'2025-11-19',docs:[],rate:2140}],
+ materials:JSON.parse(JSON.stringify(MATERIALS)),
+ selected:'PRJ-2401',seq:2404,
+ customers:SEED_CUST.map((c,i)=>({id:'CUS-'+(1001+i),name:c[0],email:c[1],phone:c[2],country:c[3],type:c[4],source:c[5],interest:c[6],budget:c[7],status:c[8],owner:c[9],created:dISO(addDays(today,c[10]))})),
+ followups:seedFollowups(),
+ campaigns:SEED_CAMP.map((c,i)=>({id:'CMP-'+(3001+i),platform:c[0],name:c[1],spend:c[2],impressions:c[3],clicks:c[4],leads:c[5],status:c[6]})),
+ selCust:null,selFu:null,selCamp:null,fuTab:'due',cseq:1021,mkBudget:{}});
+let S=DEFAULT();
+const sel=()=>S.projects.find(p=>p.id===S.selected);
+const value=p=>p.area*p.rate;
+const cost=p=>Math.round(value(p)*(0.68+((p.stage%3)*0.03)));
+
+function buildNav(){
+ let html='',last='';
+ VIEWS.forEach(([id,ico,label,,group])=>{
+  if(group&&group!==last){html+=`<div class="nav-label">${esc(group)}</div>`;last=group}
+  const od=id==='followups'?overdue().length:0;
+  html+=`<button class="nav-btn" data-view="${id}"><span class="ico">${ico}</span><span>${esc(label)}</span>${od?`<span class="badge">${od}</span>`:''}</button>`;
+ });
+ $('#navList').innerHTML=html;
+ $$('.nav-btn').forEach(b=>b.onclick=()=>setView(b.dataset.view));
+}
+function setView(v){
+ const m=VIEWS.find(x=>x[0]===v)||VIEWS[0];
+ $$('.view').forEach(x=>x.classList.toggle('active',x.dataset.view===v));
+ $$('.nav-btn').forEach(x=>x.classList.toggle('active',x.dataset.view===v));
+ $('#pageTitle').textContent=m[2];$('#pageSub').textContent=m[3];
+ $('#sidebar').classList.remove('open');
+ if(location.hash.slice(1)!==v)location.hash=v;
+ render(v);window.scrollTo({top:0,behavior:'smooth'});
+ postHeight();
+}
+$$('[data-go]').forEach(b=>b.onclick=()=>setView(b.dataset.go));
+$('#menuBtn').onclick=()=>$('#sidebar').classList.toggle('open');
+$('#themeBtn').onclick=()=>{const n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('yb-cerp-theme',n)}catch(e){}$('#themeBtn').textContent=n==='dark'?'☀':'◐'};
+try{document.documentElement.dataset.theme=localStorage.getItem('yb-cerp-theme')||'light'}catch(e){document.documentElement.dataset.theme='light'}
+$('#themeBtn').textContent=document.documentElement.dataset.theme==='dark'?'☀':'◐';
+$('#resetBtn').onclick=()=>{S=DEFAULT();renderAll();setView('dashboard');toast('Demo reset')};
+
+function metricGrid(s,items){$(s).innerHTML=items.map(([l,v,d])=>`<article class="card metric"><span class="label">${esc(l)}</span><b>${esc(v)}</b><span class="delta">${esc(d)}</span></article>`).join('')}
+
+function renderDash(){
+ const live=S.projects.filter(p=>p.stage<7).length;
+ const val=S.projects.reduce((a,p)=>a+value(p),0);
+ metricGrid('#dashMetrics',[
+  ['Active projects',String(live),`${S.projects.length} total in register`],
+  ['Contract value',money(val),'Across all live projects'],
+  ['Departments',"5",'Sales, estimation, procurement, site, finance'],
+  ['Reports automated','12','Previously rebuilt by hand']]);
+ const counts=STAGES.map((s,i)=>[s,S.projects.filter(p=>p.stage===i).length]);
+ const max=Math.max(1,...counts.map(c=>c[1]));
+ $('#stageBars').innerHTML=counts.map(([s,n])=>`<div class="bar-row"><span>${esc(s)}</span><div class="bar-track"><div class="bar-fill" style="width:${n/max*100}%"></div></div><span class="bar-value">${n}</span></div>`).join('');
+ const al=[];
+ overdue().slice(0,3).forEach(f=>al.push(['red',`Overdue: ${custName(f.cust)}`,`${f.type} was due ${f.due}, owned by ${f.owner}.`]));S.materials.filter(m=>m.stock<m.reorder).slice(0,3).forEach(m=>al.push(['orange',`${m.name} below reorder`,`${fmt(m.stock)} ${m.unit} on hand against a reorder level of ${fmt(m.reorder)}. Lead time ${m.lead} days.`]));
+ S.materials.filter(m=>m.trend>=9).forEach(m=>al.push(['red',`${m.name} price rising`,`Up ${m.trend}% over 90 days. Consider advance procurement for committed projects.`]));
+ S.projects.filter(p=>p.stage===2).forEach(p=>al.push(['blue',`${p.id} quotation pending client decision`,`${esc(p.client)} · ${money(value(p))}`]));
+ bars('#sourceBars',[...new Set(S.customers.map(c=>c.source))].map(x=>{const cs=S.customers.filter(c=>c.source===x);return[x,cs.reduce((a,c)=>a+c.budget,0),cs.length+' \u00b7 '+lakh(cs.reduce((a,c)=>a+c.budget,0)*1e5)]}).sort((a,b)=>b[1]-a[1]).slice(0,8),'b');
+ $('#alertList').innerHTML=al.length?al.slice(0,7).map(([c,t,d])=>`<div class="node"><span class="dot ${c}"></span><div class="ninfo"><b>${esc(t)}</b><small>${esc(d)}</small></div></div>`).join(''):'<div class="node"><span class="dot green"></span><div class="ninfo"><b>Nothing needs attention</b><small>Stock above reorder and no stalled approvals.</small></div></div>';
+}
+
+function renderLifecycle(){
+ $('#projectList').innerHTML=S.projects.map(p=>`<div class="node" style="cursor:pointer" data-p="${p.id}"><span class="dot ${p.stage>=7?'green':p.stage>=4?'blue':'orange'}"></span><div class="ninfo"><b>${esc(p.id)} · ${esc(p.client)}</b><small>${esc(p.type)} · ${fmt(p.area)} sq ft · ${money(value(p))}</small></div><span class="pill ${p.stage>=7?'pill-green':'pill-blue'}">${esc(STAGES[p.stage])}</span></div>`).join('');
+ $$('[data-p]').forEach(b=>b.onclick=()=>{S.selected=b.dataset.p;renderLifecycle();renderProc();toast('Project selected')});
+ const p=sel();
+ if(!p){$('#lcPanel').innerHTML='<div class="empty">Select or create a project.</div>';return}
+ $('#lcTitle').textContent=`${p.id} — ${p.client}`;
+ const gate=stageGate(p);
+ $('#lcPanel').innerHTML=`
+ <div class="stage-rail">${STAGES.map((s,i)=>`${i?'<span class="arrow">→</span>':''}<span class="stage ${i<p.stage?'done':i===p.stage?'current':''}">${i+1}. ${esc(s)}</span>`).join('')}</div>
+ <div class="grid g3">
+  <div><div class="row"><span>Client</span><b>${esc(p.client)}</b></div><div class="row"><span>Type</span><b>${esc(p.type)}</b></div><div class="row"><span>Lead source</span><b>${esc(p.source)}</b></div></div>
+  <div><div class="row"><span>Built-up area</span><b>${fmt(p.area)} sq ft</b></div><div class="row"><span>Rate</span><b>${money(p.rate)}/sq ft</b></div><div class="row"><span>Contract value</span><b>${money(value(p))}</b></div></div>
+  <div><div class="row"><span>Booked cost</span><b>${money(cost(p))}</b></div><div class="row"><span>Margin</span><b>${(100-cost(p)/value(p)*100).toFixed(1)}%</b></div><div class="row"><span>Documents</span><b>${p.docs.length} generated</b></div></div>
+ </div>
+ <div class="notice"><b>Stage gate — ${esc(STAGES[p.stage])}:</b> ${esc(gate.rule)}</div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+  <button class="btn btn-primary" id="advBtn" ${p.stage>=STAGES.length-1?'disabled':''}>${p.stage>=STAGES.length-1?'Project closed':'Advance to '+STAGES[p.stage+1]}</button>
+  <button class="btn" id="backBtn" ${p.stage===0?'disabled':''}>Send back</button>
+ </div>`;
+ $('#advBtn').onclick=()=>{
+  const doc=STAGE_DOC[STAGES[p.stage]];
+  if(doc&&!p.docs.includes(doc))p.docs.push(doc);
+  p.stage++;renderAll();
+  toast(doc?`Advanced — ${doc} generated`:`Advanced to ${STAGES[p.stage]}`);
+ };
+ $('#backBtn').onclick=()=>{p.stage--;renderAll();toast('Returned to previous stage')};
+}
+function stageGate(p){
+ return {rule:[
+  'Enquiry captured with source and contact. Nothing is quoted before a site survey.',
+  'Site measured and constraints recorded. Area and access confirmed before pricing.',
+  'Rate card applied to measured area. Client decision required before an order exists.',
+  'Signed order raised. This is the point the project becomes committed revenue.',
+  'Bill of materials exploded against live stock. Short items become purchase requirements.',
+  'Site execution underway. Progress recorded with dated evidence, not verbally.',
+  'Running account bill raised against certified work completed to date.',
+  'Handover certificate issued and defect liability period begins.'][p.stage]};
+}
+$('#createProjectBtn').onclick=()=>{
+ const area=Math.max(1000,Number($('#pArea').value)||20000);
+ const type=$('#pType').value;
+ const rate={'Residential tower':1850,'Commercial complex':2050,'Industrial shed':1420,'Villa scheme':2140}[type];
+ const p={id:'PRJ-'+(S.seq++),client:$('#pClient').value||'Unnamed client',type,area,source:$('#pSource').value,stage:0,created:new Date().toISOString().slice(0,10),docs:[],rate};
+ S.projects.unshift(p);S.selected=p.id;renderAll();toast(`${p.id} created at stage 1`);
+};
+$('#newProjectBtn').onclick=()=>{$('#pClient').focus()};
+
+function renderProc(){
+ const p=sel();
+ const short=S.materials.filter(m=>m.stock<m.reorder);
+ metricGrid('#procMetrics',[
+  ['Material lines',String(S.materials.length),'Sample of a 3,000+ item master'],
+  ['Below reorder',String(short.length),'Requires purchase action'],
+  ['Longest lead',Math.max(...S.materials.map(m=>m.lead))+' days','Drives order-by date'],
+  ['Avg price move',(S.materials.reduce((a,m)=>a+m.trend,0)/S.materials.length).toFixed(1)+'%','90-day trend']]);
+ $('#matTable').innerHTML=S.materials.map(m=>`<tr><td><b>${esc(m.name)}</b><br/><small style="color:var(--muted)">${esc(m.code)}</small></td><td>${fmt(m.stock)} ${esc(m.unit)}</td><td>${fmt(m.reorder)}</td><td>${m.lead}d</td><td><span class="pill ${m.trend>5?'pill-red':m.trend<0?'pill-green':'pill-grey'}">${m.trend>0?'+':''}${m.trend}%</span></td><td>${m.stock<m.reorder?'<span class="pill pill-orange">Purchase</span>':'<span class="pill pill-green">OK</span>'}</td></tr>`).join('');
+ if(!p){$('#bomPanel').innerHTML='<div class="empty">Select a project in the lifecycle module first.</div>';return}
+ const rows=S.materials.map(m=>{
+  const req=Math.round(p.area*m.per);
+  const shortQty=Math.max(0,req-m.stock);
+  return{m,req,shortQty,val:shortQty*m.rate};
+ });
+ const total=rows.reduce((a,r)=>a+r.val,0);
+ $('#bomPanel').innerHTML=`<p class="subtle">${esc(p.id)} · ${fmt(p.area)} sq ft</p>
+ <div class="table-wrap"><table><thead><tr><th>Material</th><th>Required</th><th>In stock</th><th>To purchase</th><th>Value</th></tr></thead><tbody>
+ ${rows.map(r=>`<tr><td>${esc(r.m.name)}</td><td>${fmt(r.req)} ${esc(r.m.unit)}</td><td>${fmt(r.m.stock)}</td><td>${r.shortQty?'<b>'+fmt(r.shortQty)+'</b>':'—'}</td><td>${r.val?money(r.val):'—'}</td></tr>`).join('')}
+ </tbody></table></div>
+ <div class="row" style="margin-top:10px"><span>Purchase requirement</span><b>${money(total)}</b></div>
+ <div class="notice">Order-by date is driven by the longest lead item in the shortage list, not by the average. That single rule removed most of the site stoppages.</div>`;
+}
+
+function renderReports(){
+ metricGrid('#repMetrics',[
+  ['Automated reports','12','Previously manual'],
+  ['Business domains','9','ERP scope across five departments'],
+  ['Departments served','5','One source of data'],
+  ['Manual re-entry','0','Single capture at source']]);
+ $('#repTable').innerHTML=REPORTS.map(([n,f,o,r])=>`<tr><td><b>${esc(n)}</b></td><td>${esc(f)}</td><td>${esc(o)}</td><td style="color:var(--muted)">${esc(r)}</td></tr>`).join('');
+ if(!S.projects.length){$('#repBars').innerHTML='<div class="empty">No projects yet.</div>';return}
+ const max=Math.max(...S.projects.map(p=>value(p)));
+ $('#repBars').innerHTML=S.projects.map(p=>`<div class="bar-row"><span>${esc(p.id)}</span><div class="bar-track"><div class="bar-fill" style="width:${value(p)/max*100}%"></div></div><span class="bar-value">${(value(p)/1e5).toFixed(1)}L</span></div><div style="font-size:.73rem;color:var(--muted);margin:-4px 0 10px">${esc(p.client)} · cost ${money(cost(p))} · margin ${(100-cost(p)/value(p)*100).toFixed(1)}%</div>`).join('');
+}
+
+function docQuotation(p){const v=value(p);return `<div class="doc"><h2>Quotation — ${esc(p.id)}</h2>
+<p class="subtle">Date ${new Date().toLocaleDateString()} · Valid 30 days</p>
+<h3>Client</h3><table><tbody><tr><td>Name</td><td>${esc(p.client)}</td></tr><tr><td>Project type</td><td>${esc(p.type)}</td></tr><tr><td>Lead source</td><td>${esc(p.source)}</td></tr></tbody></table>
+<h3>Scope and pricing</h3><table><thead><tr><th>Description</th><th>Area</th><th>Rate</th><th>Amount</th></tr></thead><tbody>
+<tr><td>Civil construction, finishing, and services</td><td>${fmt(p.area)} sq ft</td><td>${money(p.rate)}/sq ft</td><td>${money(v)}</td></tr>
+<tr><td>Goods and services tax @ 18%</td><td colspan="2"></td><td>${money(v*0.18)}</td></tr>
+<tr><td><b>Total</b></td><td colspan="2"></td><td><b>${money(v*1.18)}</b></td></tr></tbody></table>
+<h3>Payment schedule</h3><table><tbody><tr><td>On order</td><td>10%</td></tr><tr><td>Plinth completion</td><td>20%</td></tr><tr><td>Structure completion</td><td>40%</td></tr><tr><td>Finishing</td><td>25%</td></tr><tr><td>On handover</td><td>5%</td></tr></tbody></table>
+<p class="subtle" style="margin-top:16px">Sample portfolio document. Client and figures are fictional.</p></div>`}
+function docWorkorder(p){return `<div class="doc"><h2>Work Order — ${esc(p.id)}</h2>
+<p class="subtle">Issued ${new Date().toLocaleDateString()}</p>
+<table><tbody><tr><td>Client</td><td>${esc(p.client)}</td></tr><tr><td>Scope</td><td>${esc(p.type)}, ${fmt(p.area)} sq ft</td></tr><tr><td>Contract value</td><td>${money(value(p))}</td></tr><tr><td>Current stage</td><td>${esc(STAGES[p.stage])}</td></tr></tbody></table>
+<h3>Authorised departments</h3><table><thead><tr><th>Department</th><th>Responsibility</th></tr></thead><tbody>
+<tr><td>Estimation</td><td>Bill of quantities freeze</td></tr><tr><td>Procurement</td><td>Material ordering against BOM</td></tr>
+<tr><td>Stores</td><td>Goods receipt and site issue</td></tr><tr><td>Site execution</td><td>Stage completion and evidence</td></tr>
+<tr><td>Finance</td><td>Running account billing</td></tr></tbody></table>
+<p class="subtle" style="margin-top:16px">Sample portfolio document.</p></div>`}
+function docGrn(p){const rows=S.materials.slice(0,5).map(m=>({m,q:Math.round(p.area*m.per*0.3)}));
+return `<div class="doc"><h2>Goods Receipt Note — ${esc(p.id)}</h2>
+<p class="subtle">Received ${new Date().toLocaleDateString()} · Stores in-charge acknowledgement</p>
+<table><thead><tr><th>Material</th><th>Code</th><th>Quantity</th><th>Rate</th><th>Value</th></tr></thead><tbody>
+${rows.map(r=>`<tr><td>${esc(r.m.name)}</td><td>${esc(r.m.code)}</td><td>${fmt(r.q)} ${esc(r.m.unit)}</td><td>${money(r.m.rate)}</td><td>${money(r.q*r.m.rate)}</td></tr>`).join('')}
+<tr><td colspan="4"><b>Total received value</b></td><td><b>${money(rows.reduce((a,r)=>a+r.q*r.m.rate,0))}</b></td></tr></tbody></table>
+<h3>Quality check</h3><table><tbody><tr><td>Cement</td><td>Batch certificate verified</td></tr><tr><td>Steel</td><td>Mill test certificate attached</td></tr><tr><td>Aggregate</td><td>Sieve analysis on file</td></tr></tbody></table>
+<p class="subtle" style="margin-top:16px">Sample portfolio document.</p></div>`}
+function docInvoice(p){const pct=Math.min(95,(p.stage+1)*12),v=value(p)*pct/100;
+return `<div class="doc"><h2>Running Account Bill — ${esc(p.id)}</h2>
+<p class="subtle">Bill date ${new Date().toLocaleDateString()} · Certified against completed work</p>
+<table><tbody><tr><td>Client</td><td>${esc(p.client)}</td></tr><tr><td>Contract value</td><td>${money(value(p))}</td></tr><tr><td>Work completed</td><td>${pct}%</td></tr></tbody></table>
+<h3>Amount due</h3><table><tbody>
+<tr><td>Gross value of work done</td><td>${money(v)}</td></tr>
+<tr><td>Less retention @ 5%</td><td>-${money(v*0.05)}</td></tr>
+<tr><td>GST @ 18%</td><td>${money(v*0.95*0.18)}</td></tr>
+<tr><td><b>Net payable</b></td><td><b>${money(v*0.95*1.18)}</b></td></tr></tbody></table>
+<p class="subtle" style="margin-top:16px">Sample portfolio document.</p></div>`}
+function docHandover(p){return `<div class="doc"><h2>Handover Certificate — ${esc(p.id)}</h2>
+<p class="subtle">Issued ${new Date().toLocaleDateString()}</p>
+<table><tbody><tr><td>Client</td><td>${esc(p.client)}</td></tr><tr><td>Project</td><td>${esc(p.type)}, ${fmt(p.area)} sq ft</td></tr><tr><td>Contract value</td><td>${money(value(p))}</td></tr><tr><td>Defect liability period</td><td>12 months from this date</td></tr></tbody></table>
+<h3>Documents handed to client</h3><table><tbody>
+<tr><td>As-built drawings</td><td>Issued</td></tr><tr><td>Material test certificates</td><td>Issued</td></tr>
+<tr><td>Warranty documents</td><td>Issued</td></tr><tr><td>Completion certificate</td><td>Issued</td></tr>
+<tr><td>Final account statement</td><td>Issued</td></tr></tbody></table>
+<h3>Sign-off</h3><table><tbody><tr><td>Project Manager</td><td>Signed</td></tr><tr><td>Client representative</td><td>Signed</td></tr><tr><td>Director</td><td>Countersigned</td></tr></tbody></table>
+<p class="subtle" style="margin-top:16px">Sample portfolio document.</p></div>`}
+$('#genDocBtn').onclick=()=>{
+ const p=sel();
+ if(!p){toast('Select a project first');return}
+ const t=$('#docType').value;
+ $('#docOut').innerHTML={quotation:docQuotation,workorder:docWorkorder,grn:docGrn,invoice:docInvoice,handover:docHandover}[t](p);
+ if(!p.docs.includes(t))p.docs.push(t);
+ toast('Document generated from live project data');postHeight();
+};
+
+
+const cust=id=>S.customers.find(c=>c.id===id);
+const custName=id=>(cust(id)||{}).name||'\u2014';
+const overdue=()=>(S.followups||[]).filter(f=>f.status==='Open'&&f.due<dISO(today));
+const statusPill=s=>({Lead:'pill-grey',Qualified:'pill-blue',Negotiation:'pill-orange',Won:'pill-green',Lost:'pill-red'}[s]||'pill-grey');
+function bars(sel,rows,cls){const el=$(sel);if(!el)return;const max=Math.max(1,...rows.map(r=>r[1]));
+ el.innerHTML=rows.map(([k,v,lbl])=>`<div class="bar-row"><span>${esc(k)}</span><div class="bar-track"><div class="bar-fill ${cls||''}" style="width:${v/max*100}%"></div></div><span class="bar-value">${esc(lbl??v)}</span></div>`).join('')||'<div class="empty">No data.</div>';}
+
+/* ---- CRM ---- */
+function crmRows(){const f=$('#crmFilter')?$('#crmFilter').value:'all';
+ const q=($('#crmSearch')?$('#crmSearch').value:'').toLowerCase().trim();
+ return S.customers.filter(c=>(f==='all'||c.status===f)&&(!q||[c.name,c.country,c.phone,c.email,c.source].join(' ').toLowerCase().includes(q)));}
+function renderCrm(){
+ const cc=$('#cCountry');if(cc&&!cc.options.length)COUNTRIES.forEach(c=>cc.add(new Option(c[0],c[0])));
+ const won=S.customers.filter(c=>c.status==='Won');
+ metricGrid('#crmMetrics',[['Total customers',String(S.customers.length),`${S.customers.filter(c=>['Lead','Qualified','Negotiation'].includes(c.status)).length} in play`],
+ ['Won',String(won.length),`${pctOf(won.length,S.customers.length).toFixed(0)}% conversion`],
+ ['Open pipeline',lakh(S.customers.filter(c=>!['Won','Lost'].includes(c.status)).reduce((a,c)=>a+c.budget,0)*1e5),'Enquiry budget'],
+ ['Countries',String(new Set(S.customers.map(c=>c.country)).size),'Register spans regions']]);
+ const rows=crmRows();
+ $('#crmCount').textContent=`${rows.length} of ${S.customers.length} customers shown`;
+ $('#crmTable').innerHTML=rows.map(c=>`<tr class="clickable" data-c="${c.id}"><td><b>${esc(c.name)}</b><br/><small style="color:var(--muted)">${esc(c.id)} \u00b7 ${esc(c.owner)}</small></td><td>${esc(c.type)}</td><td>${esc(c.country)}</td><td>${esc(c.source)}</td><td>${lakh(c.budget*1e5)}</td><td><span class="pill ${statusPill(c.status)}">${esc(c.status)}</span></td></tr>`).join('')||'<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:18px">No customers match.</td></tr>';
+ $$('[data-c]').forEach(r=>r.onclick=()=>{S.selCust=r.dataset.c;renderCrm()});
+ renderCrmDetail();
+}
+function renderCrmDetail(){
+ const c=cust(S.selCust);const box=$('#crmDetail');if(!box)return;
+ if(!c){box.innerHTML='';return}
+ const fus=S.followups.filter(f=>f.cust===c.id);
+ box.innerHTML=`<div class="card" style="background:var(--surface2)">
+ <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><h3 style="margin:0">${esc(c.name)}</h3><span class="pill ${statusPill(c.status)}">${esc(c.status)}</span>
+ <select id="cStatusSel" style="width:auto;margin-left:auto">${STATUSES.map(x=>`<option ${x===c.status?'selected':''}>${x}</option>`).join('')}</select></div>
+ <div class="grid g3" style="margin-top:11px">
+ <div><div class="row"><span>Email</span><b>${esc(c.email)}</b></div><div class="row"><span>Phone</span><b>${esc(c.phone)}</b></div><div class="row"><span>Owner</span><b>${esc(c.owner)}</b></div></div>
+ <div><div class="row"><span>Country</span><b>${esc(c.country)}</b></div><div class="row"><span>Type</span><b>${esc(c.type)}</b></div><div class="row"><span>Source</span><b>${esc(c.source)}</b></div></div>
+ <div><div class="row"><span>Interested in</span><b>${esc(c.interest)}</b></div><div class="row"><span>Budget</span><b>${lakh(c.budget*1e5)}</b></div><div class="row"><span>Created</span><b>${esc(c.created)}</b></div></div></div>
+ <h3 style="margin-top:12px">Follow-up history</h3>
+ ${fus.length?fus.map(f=>`<div class="node"><span class="dot ${f.status==='Done'?'green':f.due<dISO(today)?'red':'blue'}"></span><div class="ninfo"><b>${esc(f.type)} \u00b7 ${esc(f.due)}</b><small>${esc(f.status==='Done'?f.outcome:'Open \u00b7 '+f.owner)}</small></div></div>`).join(''):'<div class="empty">No follow-ups.</div>'}
+ <button class="btn btn-sm" id="addFuBtn" style="margin-top:10px">Schedule another follow-up</button></div>`;
+ $('#cStatusSel').onchange=e=>{c.status=e.target.value;buildNav();renderAll();toast(`${c.name}: ${c.status}`)};
+ $('#addFuBtn').onclick=()=>{S.followups.push({id:'FU-'+(2000+S.followups.length+1),cust:c.id,type:'Call',due:dISO(addDays(today,3)),owner:c.owner,status:'Open',outcome:'',note:''});buildNav();renderAll();toast('Follow-up scheduled in 3 days')};
+}
+
+/* ---- FOLLOW-UPS ---- */
+function fuList(){const now=dISO(today);
+ if(S.fuTab==='due')return S.followups.filter(f=>f.status==='Open'&&f.due<=now).sort((a,b)=>a.due<b.due?-1:1);
+ if(S.fuTab==='upcoming')return S.followups.filter(f=>f.status==='Open'&&f.due>now).sort((a,b)=>a.due<b.due?-1:1);
+ return S.followups.filter(f=>f.status==='Done').sort((a,b)=>a.due<b.due?1:-1);}
+function renderFu(){
+ $$('[data-fu]').forEach(t=>t.classList.toggle('active',t.dataset.fu===S.fuTab));
+ const open=S.followups.filter(f=>f.status==='Open'),done=S.followups.filter(f=>f.status==='Done');
+ metricGrid('#fuMetrics',[['Open follow-ups',String(open.length),'Across all owners'],
+ ['Overdue',String(overdue().length),'Past their due date'],['Completed',String(done.length),'Outcome logged'],
+ ['Conversion',pctOf(done.filter(f=>f.outcome==='Converted').length,done.length).toFixed(0)+'%','Of completed follow-ups']]);
+ $('#fuTitle').textContent={due:'Due and overdue',upcoming:'Upcoming',done:'Completed'}[S.fuTab];
+ $('#fuTable').innerHTML=fuList().map(f=>{const late=f.status==='Open'&&f.due<dISO(today);
+  return `<tr class="clickable" data-f="${f.id}"><td><b>${esc(custName(f.cust))}</b></td><td>${esc(f.type)}</td><td>${esc(f.due)}</td><td>${esc(f.owner)}</td><td><span class="pill ${f.status==='Done'?'pill-green':late?'pill-red':'pill-blue'}">${f.status==='Done'?esc(f.outcome||'Done'):late?'Overdue':'Open'}</span></td></tr>`}).join('')||'<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:18px">Nothing here.</td></tr>';
+ $$('[data-f]').forEach(r=>r.onclick=()=>{S.selFu=r.dataset.f;renderFuPanel()});
+ renderFuPanel();
+ bars('#funnelBars',STATUSES.map(x=>[x,S.customers.filter(c=>c.status===x).length]),'b');
+}
+function renderFuPanel(){
+ const box=$('#fuPanel');if(!box)return;
+ const f=S.followups.find(x=>x.id===S.selFu);
+ if(!f){box.innerHTML='<div class="empty">Select a follow-up from the queue.</div>';return}
+ const c=cust(f.cust);
+ box.innerHTML=`<div class="row"><span>Customer</span><b>${esc(c?c.name:'\u2014')}</b></div>
+ <div class="row"><span>Type</span><b>${esc(f.type)}</b></div><div class="row"><span>Due</span><b>${esc(f.due)}</b></div>
+ <div class="row"><span>Owner</span><b>${esc(f.owner)}</b></div>`+
+ (f.status==='Done'?`<div class="notice">Logged outcome: <b>${esc(f.outcome)}</b>${f.note?'<br/>'+esc(f.note):''}</div>`:
+ `<div class="field" style="margin-top:11px"><label>Outcome</label><select id="fuOutcome"><option>Converted</option><option>Interested \u2014 follow up again</option><option>Asked for quotation</option><option>Site visit booked</option><option>Not interested</option><option>No answer</option></select></div>
+ <div class="field"><label>Note</label><textarea id="fuNote" rows="2" placeholder="What was agreed"></textarea></div>
+ <button class="btn btn-primary" id="logFuBtn" style="width:100%">Log outcome</button>`);
+ if($('#logFuBtn'))$('#logFuBtn').onclick=()=>{
+  const o=$('#fuOutcome').value;
+  f.status='Done';f.outcome=o;f.note=$('#fuNote').value.trim();
+  if(c){if(o==='Converted')c.status='Won';else if(o==='Not interested')c.status='Lost';
+   else if(o==='Asked for quotation')c.status='Negotiation';
+   else if(o==='Site visit booked'||o==='Interested \u2014 follow up again')c.status='Qualified';}
+  if(['Interested \u2014 follow up again','No answer','Site visit booked'].includes(o)){
+   S.followups.push({id:'FU-'+(2000+S.followups.length+1),cust:f.cust,type:o==='No answer'?'Call':'Site visit',due:dISO(addDays(today,o==='No answer'?2:5)),owner:f.owner,status:'Open',outcome:'',note:''});
+   toast('Outcome logged \u00b7 next follow-up scheduled');
+  } else toast('Outcome logged \u00b7 '+o);
+  S.selFu=null;buildNav();renderAll();
+ };
+}
+
+/* ---- MARKETING ---- */
+const periodMult=()=>({'Last 30 days':1,'Last 90 days':2.7,'Year to date':7.4}[$('#mkPeriod')?$('#mkPeriod').value:'Last 30 days']||1);
+const campSpend=c=>Math.round((S.mkBudget[c.id]??c.spend)*periodMult());
+const campLeads=c=>{const b=S.mkBudget[c.id]??c.spend;return Math.round(c.leads*Math.pow(b/c.spend,0.82)*periodMult())};
+const cpl=c=>campLeads(c)?campSpend(c)/campLeads(c):0;
+const campWon=c=>Math.round(campLeads(c)*(c.platform==='Google Ads'?0.055:c.platform==='LinkedIn Ads'?0.07:0.038));
+const campRev=c=>campWon(c)*350000; /* contribution margin per booking, not gross contract value */
+const roas=c=>campSpend(c)?campRev(c)/campSpend(c):0;
+function renderMk(){
+ const spend=S.campaigns.reduce((a,c)=>a+campSpend(c),0),leads=S.campaigns.reduce((a,c)=>a+campLeads(c),0);
+ metricGrid('#mkMetrics',[['Ad spend',money(spend),`${S.campaigns.filter(c=>c.status==='Active').length} active campaigns`],
+ ['Leads generated',fmt(leads),'From paid channels'],['Blended CPL',money(leads?spend/leads:0),'Cost per lead'],
+ ['Blended ROAS',(S.campaigns.reduce((a,c)=>a+campRev(c),0)/(spend||1)).toFixed(1)+'x','Margin per rupee spent']]);
+ $('#mkTable').innerHTML=S.campaigns.map(c=>`<tr class="clickable" data-cmp="${c.id}"><td><b>${esc(c.name)}</b><br/><small style="color:var(--muted)">${esc(c.id)} \u00b7 ${esc(c.status)}</small></td><td>${esc(c.platform.replace(' Ads',''))}</td><td>${money(campSpend(c))}</td><td>${fmt(campLeads(c))}</td><td>${money(cpl(c))}</td><td>${campWon(c)}</td><td><span class="pill ${roas(c)>=4?'pill-green':roas(c)>=2?'pill-orange':'pill-red'}">${roas(c).toFixed(1)}x</span></td></tr>`).join('');
+ $$('[data-cmp]').forEach(r=>r.onclick=()=>{S.selCamp=r.dataset.cmp;renderMkPanel()});
+ renderMkPanel();
+ const plats=[...new Set(S.campaigns.map(c=>c.platform))];
+ bars('#cplBars',plats.map(p=>{const cs=S.campaigns.filter(c=>c.platform===p);
+  const sp=cs.reduce((a,c)=>a+campSpend(c),0),ld=cs.reduce((a,c)=>a+campLeads(c),0);
+  return[p.replace(' Ads',''),ld?sp/ld:0,money(ld?sp/ld:0)]}).sort((a,b)=>a[1]-b[1]));
+ $('#platTable').innerHTML=plats.map(p=>{const cs=S.campaigns.filter(c=>c.platform===p);
+  const im=cs.reduce((a,c)=>a+Math.round(c.impressions*periodMult()),0),cl=cs.reduce((a,c)=>a+Math.round(c.clicks*periodMult()),0);
+  const ld=cs.reduce((a,c)=>a+campLeads(c),0),wo=cs.reduce((a,c)=>a+campWon(c),0);
+  return `<tr><td><b>${esc(p.replace(' Ads',''))}</b></td><td>${fmt(im)}</td><td>${fmt(cl)}</td><td>${pctOf(cl,im).toFixed(2)}%</td><td>${fmt(ld)}</td><td>${wo}</td><td>${pctOf(wo,ld).toFixed(1)}%</td></tr>`}).join('');
+}
+function renderMkPanel(){
+ const box=$('#mkPanel');if(!box)return;
+ const c=S.campaigns.find(x=>x.id===S.selCamp);
+ if(!c){box.innerHTML='<div class="empty">Select a campaign to model a budget change.</div>';return}
+ const cur=S.mkBudget[c.id]??c.spend;
+ $('#mkPanelTitle').textContent=c.name;
+ box.innerHTML=`<div class="row"><span>Platform</span><b>${esc(c.platform)}</b></div>
+ <div class="row"><span>Status</span><b>${esc(c.status)}</b></div>
+ <div class="row"><span>Impressions</span><b>${fmt(Math.round(c.impressions*periodMult()))}</b></div>
+ <div class="row"><span>Clicks</span><b>${fmt(Math.round(c.clicks*periodMult()))}</b></div>
+ <div class="field" style="margin-top:12px"><label>Monthly budget: ${money(cur)}</label>
+ <input id="mkSlider" type="range" min="${Math.round(c.spend*0.25)}" max="${Math.round(c.spend*2.5)}" step="1000" value="${cur}"/></div>
+ <div class="row"><span>Projected leads</span><b>${fmt(campLeads(c))}</b></div>
+ <div class="row"><span>Projected CPL</span><b>${money(cpl(c))}</b></div>
+ <div class="row"><span>Projected ROAS</span><b>${roas(c).toFixed(1)}x</b></div>
+ <div style="display:flex;gap:8px;margin-top:11px"><button class="btn btn-sm" id="mkReset">Reset budget</button>
+ <button class="btn btn-sm btn-primary" id="mkToggle">${c.status==='Active'?'Pause campaign':'Activate campaign'}</button></div>
+ <div class="notice">Leads scale sub-linearly with spend, which is why doubling budget does not double leads. That assumption was agreed with the agency before it went into the model.</div>`;
+ $('#mkSlider').oninput=e=>{S.mkBudget[c.id]=Number(e.target.value);renderMk()};
+ $('#mkReset').onclick=()=>{delete S.mkBudget[c.id];renderMk();toast('Budget reset')};
+ $('#mkToggle').onclick=()=>{c.status=c.status==='Active'?'Paused':'Active';renderMk();renderDash();toast(`${c.name}: ${c.status}`)};
+}
+
+/* ---- MAP ---- */
+const LAND=["M148,92 L214,74 L268,78 L296,96 L286,116 L252,124 L246,140 L262,158 L246,182 L222,196 L206,180 L198,152 L172,136 L146,124 L124,106 Z",
+"M262,214 L292,204 L312,222 L308,258 L292,300 L274,344 L256,368 L242,352 L246,308 L252,266 L250,236 Z",
+"M470,84 L520,74 L556,84 L548,104 L524,116 L498,112 L476,102 Z",
+"M478,150 L520,140 L556,150 L570,186 L560,232 L536,268 L512,290 L492,272 L480,232 L470,190 Z",
+"M580,72 L668,58 L760,66 L830,84 L862,110 L838,140 L790,152 L742,146 L700,156 L660,142 L620,124 L590,100 Z",
+"M596,158 L636,150 L668,166 L664,196 L640,214 L614,200 L598,178 Z",
+"M792,300 L856,290 L892,306 L888,340 L852,358 L810,350 L788,326 Z",
+"M902,372 L920,364 L930,382 L918,396 L904,388 Z"];
+const proj=(lat,lng)=>[(lng+180)/360*1000,(90-lat)/180*500];
+const TYPE_COLOR={'Individual buyer':'#2f6bff','NRI investor':'#19a7a0','Corporate':'#ef8b3a','Government':'#7a5cf0','Channel partner':'#d84a5b'};
+function mapRows(){const t=$('#mapType')?$('#mapType').value:'all',st=$('#mapStatus')?$('#mapStatus').value:'all';
+ return S.customers.filter(c=>(t==='all'||c.type===t)&&(st==='all'||c.status===st));}
+function renderMap(){
+ const svg=$('#worldMap');if(!svg)return;
+ const rows=mapRows(),byCountry={};
+ rows.forEach(c=>{(byCountry[c.country]=byCountry[c.country]||[]).push(c)});
+ metricGrid('#mapMetrics',[['Customers plotted',String(rows.length),`${Object.keys(byCountry).length} countries`],
+ ['Overseas share',pctOf(rows.filter(c=>c.country!=='India').length,rows.length).toFixed(0)+'%','Outside India'],
+ ['Regions',String(new Set(rows.map(c=>(CO[c.country]||{}).region)).size),'Distinct sales regions'],
+ ['Plotted value',lakh(rows.reduce((a,c)=>a+c.budget,0)*1e5),'Total enquiry budget']]);
+ const grat=[...Array(11)].map((_,i)=>`<line class="grat" x1="0" y1="${i*50}" x2="1000" y2="${i*50}"/>`).join('')+
+  [...Array(13)].map((_,i)=>`<line class="grat" x1="${i*83.3}" y1="0" x2="${i*83.3}" y2="500"/>`).join('');
+ const land=LAND.map(d=>`<path class="land" d="${d}"/>`).join('');
+ const marks=Object.entries(byCountry).map(([country,cs])=>{
+  const co=CO[country];if(!co)return'';
+  const xy=proj(co.lat,co.lng),r=Math.min(22,7+cs.length*2.2);
+  const dom={};cs.forEach(c=>{dom[c.type]=(dom[c.type]||0)+1});
+  const top=Object.entries(dom).sort((a,b)=>b[1]-a[1])[0][0];
+  return `<g class="mk" data-country="${esc(country)}"><circle cx="${xy[0]}" cy="${xy[1]}" r="${r}" fill="${TYPE_COLOR[top]}" opacity=".3"/><circle cx="${xy[0]}" cy="${xy[1]}" r="${Math.max(3.5,r/2.6)}" fill="${TYPE_COLOR[top]}"/><text x="${xy[0]}" y="${xy[1]-r-5}" text-anchor="middle" font-size="11" fill="#607087">${esc(country)} (${cs.length})</text></g>`;
+ }).join('');
+ svg.innerHTML=grat+land+marks;
+ $$('#worldMap .mk').forEach(g=>g.onclick=()=>showCountry(g.dataset.country));
+ $('#mapLegend').innerHTML=Object.entries(TYPE_COLOR).map(([k,v])=>`<span><i style="background:${v}"></i>${esc(k)}</span>`).join('');
+ bars('#countryBars',Object.entries(byCountry).map(([k,v])=>[k,v.length]).sort((a,b)=>b[1]-a[1]),'b');
+ const byRegion={};rows.forEach(c=>{const r=(CO[c.country]||{}).region||'Other';byRegion[r]=(byRegion[r]||0)+c.budget});
+ bars('#regionBars',Object.entries(byRegion).map(([k,v])=>[k,v,lakh(v*1e5)]).sort((a,b)=>b[1]-a[1]));
+ if(!$('#mapTip').innerHTML)$('#mapTip').innerHTML='<p class="subtle" style="margin:0">Circle size is customer count, colour is the dominant customer type. Click a country for the list.</p>';
+}
+function showCountry(country){
+ const cs=mapRows().filter(c=>c.country===country);
+ $('#mapTip').innerHTML=`<div class="card" style="background:var(--surface2)"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h3 style="margin:0">${esc(country)}</h3><span class="pill pill-blue">${cs.length} customer${cs.length===1?'':'s'}</span><span class="pill pill-grey" style="margin-left:auto">${esc((CO[country]||{}).region||'')}</span></div>
+ <div class="table-wrap" style="margin-top:10px"><table><thead><tr><th>Customer</th><th>Type</th><th>Interest</th><th>Budget</th><th>Status</th></tr></thead><tbody>
+ ${cs.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.type)}</td><td>${esc(c.interest)}</td><td>${lakh(c.budget*1e5)}</td><td><span class="pill ${statusPill(c.status)}">${esc(c.status)}</span></td></tr>`).join('')}
+ </tbody></table></div></div>`;postHeight();
+}
+
+/* ---- COMPARE ---- */
+function bomTotal(p){return S.materials.reduce((a,m)=>a+Math.max(0,Math.round(p.area*m.per)-m.stock)*m.rate,0)}
+function renderCompare(){
+ const out=$('#cmpOut');if(!out)return;
+ ['#cmpA','#cmpB','#cmpC'].forEach((id,i)=>{const e=$(id);if(!e)return;
+  const touched=e.dataset.init==='1',cur=e.value;
+  e.innerHTML='<option value="">\u2014 none \u2014</option>'+S.projects.map(p=>`<option value="${p.id}">${esc(p.id)} \u00b7 ${esc(p.client)}</option>`).join('');
+  e.value=touched?cur:(S.projects[i]?S.projects[i].id:'');
+  e.dataset.init='1';e.onchange=renderCompare;});
+ const picks=['#cmpA','#cmpB','#cmpC'].map(id=>$(id)?$(id).value:'').filter(Boolean).map(id=>S.projects.find(p=>p.id===id)).filter(Boolean);
+ if(picks.length<2){out.innerHTML='<div class="empty">Pick at least two projects to compare.</div>';return}
+ const rows=[['Client',p=>p.client,null],['Type',p=>p.type,null],
+ ['Built-up area',p=>fmt(p.area)+' sq ft',p=>p.area],['Rate',p=>money(p.rate),p=>p.rate],
+ ['Contract value',p=>money(value(p)),p=>value(p)],['Booked cost',p=>money(cost(p)),p=>-cost(p)],
+ ['Margin',p=>(100-cost(p)/value(p)*100).toFixed(1)+'%',p=>100-cost(p)/value(p)*100],
+ ['Stage',p=>STAGES[p.stage],p=>p.stage],['Progress',p=>Math.round((p.stage+1)/8*100)+'%',p=>p.stage],
+ ['Documents',p=>String(p.docs.length),p=>p.docs.length],
+ ['Material need',p=>money(bomTotal(p)),p=>-bomTotal(p)]];
+ out.innerHTML=`<div class="card"><div class="table-wrap"><table><thead><tr><th>Measure</th>${picks.map(p=>`<th>${esc(p.id)}</th>`).join('')}</tr></thead><tbody>
+ ${rows.map(([label,fn,rank])=>{let bi=-1;if(rank){const v=picks.map(rank);bi=v.indexOf(Math.max(...v))}
+  return `<tr><td><b>${esc(label)}</b></td>${picks.map((p,i)=>`<td class="${i===bi?'best':''}">${esc(fn(p))}</td>`).join('')}</tr>`}).join('')}
+ </tbody></table></div><p class="subtle" style="margin-top:10px">Green marks the best value in each comparable row. Cost and material need are ranked inverted \u2014 lower is better.</p></div>
+ <div class="grid g3" style="margin-top:13px">${picks.map(p=>`<div class="cmp-col"><h4>${esc(p.id)}</h4><p class="subtle" style="margin:0 0 8px">${esc(p.client)}</p>
+ <div class="spark">${STAGES.map((_,i)=>`<i style="height:${i<=p.stage?100:22}%;opacity:${i<=p.stage?.85:.25}"></i>`).join('')}</div>
+ <div class="row"><span>Value</span><b>${money(value(p))}</b></div><div class="row"><span>Margin</span><b>${(100-cost(p)/value(p)*100).toFixed(1)}%</b></div>
+ <div class="row"><span>Stage</span><b>${esc(STAGES[p.stage])}</b></div></div>`).join('')}</div>
+ <div class="notice">Comparison was the most requested feature from the director and the one that changed behaviour fastest. Once margin sat next to progress in the same row, low-margin work stopped being defended on the grounds that it was nearly finished.</div>`;
+}
+
+/* ---- wiring ---- */
+function bindAdded(){
+ const sc=$('#saveCustomerBtn');
+ if(sc)sc.onclick=()=>{
+  const name=$('#cName').value.trim(),email=$('#cEmail').value.trim(),phone=$('#cPhone').value.trim();
+  let bad=false;
+  [['#cName',!!name],['#cEmail',!!email&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)],['#cPhone',!!phone]].forEach(([id,ok])=>{$(id).classList.toggle('err',!ok);if(!ok)bad=true});
+  if(bad){toast('Fix the highlighted fields');return}
+  const c={id:'CUS-'+(S.cseq++),name,email,phone,country:$('#cCountry').value,type:$('#cType').value,
+   source:$('#cSource').value,interest:$('#cInterest').value,budget:Math.max(1,Number($('#cBudget').value)||50),
+   status:'Lead',owner:$('#cOwner').value,created:dISO(today)};
+  S.customers.unshift(c);
+  S.followups.unshift({id:'FU-'+(2000+S.followups.length+1),cust:c.id,type:'Call',due:dISO(addDays(today,2)),owner:c.owner,status:'Open',outcome:'',note:'First contact after enquiry'});
+  S.selCust=c.id;$('#cName').value='';$('#cEmail').value='';$('#cPhone').value='';
+  buildNav();renderAll();toast(`${c.id} created \u00b7 follow-up due ${dISO(addDays(today,2))}`);
+ };
+ const cf=$('#crmFilter');if(cf)cf.onchange=renderCrm;
+ const cs2=$('#crmSearch');if(cs2)cs2.oninput=renderCrm;
+ $$('[data-fu]').forEach(t=>t.onclick=()=>{S.fuTab=t.dataset.fu;S.selFu=null;renderFu()});
+ const mp=$('#mkPeriod');if(mp)mp.onchange=renderMk;
+ ['#mapType','#mapStatus'].forEach(id=>{const e=$(id);if(e)e.onchange=()=>{$('#mapTip').innerHTML='';renderMap()}});
+}
+
+function render(v){({dashboard:renderDash,crm:renderCrm,followups:renderFu,marketing:renderMk,map:renderMap,lifecycle:renderLifecycle,compare:renderCompare,procurement:renderProc,documents:()=>{},reports:renderReports})[v]?.()}
+function renderAll(){renderDash();renderCrm();renderFu();renderMk();renderMap();renderLifecycle();renderCompare();renderProc();renderReports();postHeight()}
+
+function postHeight(){
+ if(window.parent===window)return;
+ requestAnimationFrame(()=>{
+  const h=document.documentElement.scrollHeight;
+  const view=($$('.view').find(v=>v.classList.contains('active'))||{}).dataset?.view||'construction-erp';
+  window.parent.postMessage({source:'yb-advanced-module',view:'construction-erp',height:h},'*');
+ });
+}
+buildNav();bindAdded();renderAll();
+const h0=location.hash.slice(1);
+setView(VIEWS.some(v=>v[0]===h0)?h0:'dashboard');
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(VIEWS.some(v=>v[0]===h))setView(h)});
+window.addEventListener('load',postHeight);
+new ResizeObserver(postHeight).observe(document.body);
+</script>
+<script>
+(function(){
+  const config={"project": "project-erp.html", "title": "Construction ERP - Lead to Handover", "summary": "Shows how customer, sales, project, procurement, document, and management-reporting activities can share one connected workflow.", "steps": ["Begin on the dashboard and select a project.", "Open Project Lifecycle and advance one stage.", "Review the generated document and procurement impact."], "tools": ["Enterprise Resource Planning (ERP)", "Business & Functional Requirements (BRD / FRD)", "Process Mapping", "User Acceptance Testing (UAT)", "Power BI", "Tableau", "Training"], "anchor": "[data-view=\"dashboard\"] .view-head"};
+  const params=new URLSearchParams(location.search);
+  if(params.get('embed')==='1')document.documentElement.classList.add('embed');
+  const raw=params.get('from')||'';
+  const safe=/^(?:projects|project-[a-z0-9-]+)\.html(?:#[a-z0-9_-]+)?$/i.test(raw)?raw:config.project;
+  const label=safe.startsWith('projects.html')?'Back to projects':'Back to project story';
+  document.querySelectorAll(`a[href="${config.project}"]`).forEach(a=>{a.href=safe;a.textContent=a.textContent.includes('←')?`← ${label}`:label});
+  const anchor=document.querySelector(config.anchor);
+  if(anchor&&!document.querySelector('.prototype-overview')){
+    const section=document.createElement('section');section.className='prototype-overview';
+    const tools=config.tools.map(t=>`<span class="overview-tool">${t}</span>`).join('');
+    const steps=config.steps.map(s=>`<div class="overview-step"><span>${s}</span></div>`).join('');
+    const returnLabel=safe.startsWith('projects.html')?'← Back to projects':'← Back to project story';
+    section.innerHTML=`<div class="overview-card"><span class="overview-label">What this demo shows</span><h2>${config.title}</h2><p>${config.summary}</p><div class="overview-steps">${steps}</div></div><div class="overview-card"><span class="overview-label">Project tools represented</span><div class="overview-tools">${tools}</div><p class="demo-technology"><b>Demo technology:</b> HTML, CSS, JavaScript, browser storage, and sample data. The web experience recreates the business workflow; the tool list describes the project delivery approach.</p><div class="overview-actions"><a class="btn btn-primary" href="${safe}">${returnLabel}</a><a class="btn" href="prototype-lab.html">All interactive demos</a></div></div>`;
+    anchor.parentNode.insertBefore(section,anchor);
+  }
+})();
+</script>
+<script>(function(){const raw=new URLSearchParams(location.search).get('from')||'';const safe=/^(?:projects|project-[a-z0-9-]+)\.html(?:#[a-z0-9_-]+)?$/i.test(raw)?raw:'';const back=document.getElementById('standaloneBack');if(back){back.href=safe||'project-erp.html';back.textContent=safe&&!safe.startsWith('projects.html')?'← Back to project':'← Project story';}const next=document.getElementById('standaloneNext');if(next){const u=new URL(next.getAttribute('href'),location.href);u.searchParams.set('from',safe||'project-erp.html');next.href=u.pathname.split('/').pop()+u.search+u.hash;}})();</script></body></html>

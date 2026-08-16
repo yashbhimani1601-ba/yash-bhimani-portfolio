@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /advanced-modules.html
+
+Sitemap: https://yashbhimani1601-ba.github.io/yash-bhimani-portfolio/sitemap.xml
